@@ -42,23 +42,41 @@ function montar({ lista, tarjetas, marcar, plana, tira }) {
   cam.lookAt(camX, 0, -R);
 
   const geo = new THREE.PlaneGeometry(1, 1, segX, 1);
+  // recorrido: entra por la derecha curvándose sobre el cilindro y, del centro hacia la
+  // izquierda, sigue en línea recta (tangente al cilindro, sin quiebre). Al salir se estira
+  // como un elástico: cuanto más lejos del centro, más se alarga.
+  const P0 = new THREE.Vector3(R * Math.sin(aCentro), 0, -R * Math.cos(aCentro)); // punto del centro
+  const Tg = new THREE.Vector3(Math.cos(aCentro), 0, Math.sin(aCentro));          // tangente
+  const ELASTICO = movil ? 0.9 : 1.15;
   const vert = /* glsl */`
-    uniform float uA;       // ángulo del centro de la tarjeta
+    uniform float uS;       // posición del centro de la tarjeta (ángulo relativo al centro de la pantalla)
     uniform float uAncho;   // ángulo que ocupa
     uniform float uR;
     uniform float uAlto;
     uniform float uVel;     // velocidad (tarjetas/seg)
+    uniform float uElast;   // cuánto se estira al salir
     varying vec2 vUv;
     varying float vNdc;
+    varying float vSale;    // 0 en el centro · 1 saliendo por la izquierda
     void main() {
       vUv = uv;
-      float a = uA + position.x * uAncho;
-      // con velocidad, la foto se alarga un poco en vertical hacia los bordes
-      float borde = smoothstep(0.2, 1.1, abs(a - ${aCentro.toFixed(4)}));
-      float y = position.y * uAlto * (1.0 + min(abs(uVel), 3.0) * 0.05 * borde);
-      vec3 p = vec3(uR * sin(a), y, -uR * cos(a));
+      float s = uS + position.x * uAncho;
+      float sale = smoothstep(0.0, 0.85, -s);
+      // con velocidad la foto se alarga un poco en vertical hacia los bordes
+      float borde = smoothstep(0.15, 1.0, abs(s));
+      float y = position.y * uAlto * (1.0 + min(abs(uVel), 3.0) * 0.05 * borde + sale * 0.06);
+      vec3 p;
+      if (s >= 0.0) {
+        float a = ${aCentro.toFixed(5)} + s;
+        p = vec3(uR * sin(a), y, -uR * cos(a));
+      } else {
+        float e = uElast * (1.0 + min(abs(uVel), 3.0) * 0.35);
+        float largo = uR * s * (1.0 + e * sale);
+        p = vec3(${P0.x.toFixed(5)}, y, ${P0.z.toFixed(5)}) + vec3(${Tg.x.toFixed(5)}, 0.0, ${Tg.z.toFixed(5)}) * largo;
+      }
       gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
       vNdc = gl_Position.x / gl_Position.w;
+      vSale = sale;
     }`;
   const frag = /* glsl */`
     uniform sampler2D uTex;
@@ -69,16 +87,17 @@ function montar({ lista, tarjetas, marcar, plana, tira }) {
     uniform float uEstira;  // 0 sin deformación (reduced motion)
     varying vec2 vUv;
     varying float vNdc;
+    varying float vSale;
     void main() {
       // bordes de la pantalla = máximo estiramiento, centro = imagen limpia
       float e = smoothstep(0.15, 1.05, abs(vNdc));
       float v = clamp(abs(uVel) * 0.35, 0.0, 1.0);
-      float s = uEstira * (e * e * 0.55 + v * (0.18 + e * 0.35));
+      float s = uEstira * (e * e * 0.55 + v * (0.18 + e * 0.35) + vSale * 0.3);
       vec2 uv = (vUv - 0.5) * uCover;
       uv.x *= 1.0 - s;                         // se ve sólo una franja, estirada a todo el ancho
       uv += 0.5;
       // arrastre horizontal: unas muestras corridas según la velocidad
-      float corr = uEstira * sign(uVel) * (v * 0.035 + e * v * 0.05);
+      float corr = uEstira * (sign(uVel) * (v * 0.035 + e * v * 0.05) + vSale * 0.02);
       vec4 c = texture2D(uTex, uv) * 0.4
              + texture2D(uTex, uv + vec2(corr, 0.0)) * 0.3
              + texture2D(uTex, uv + vec2(corr * 2.0, 0.0)) * 0.2
@@ -110,7 +129,7 @@ function montar({ lista, tarjetas, marcar, plana, tira }) {
     const m = new THREE.ShaderMaterial({
       vertexShader: vert, fragmentShader: frag, transparent: true, side: THREE.DoubleSide,
       uniforms: {
-        uA: { value: 0 }, uAncho: { value: ancho }, uR: { value: R }, uAlto: { value: alto },
+        uS: { value: 0 }, uElast: { value: ELASTICO }, uAncho: { value: ancho }, uR: { value: R }, uAlto: { value: alto },
         uVel: { value: 0 }, uTex: { value: texturas[proy] }, uCover: { value: new THREE.Vector2(1, 1) },
         uDim: { value: 0 }, uAlpha: { value: 0 }, uEstira: { value: 1 },
       },
@@ -212,19 +231,28 @@ function montar({ lista, tarjetas, marcar, plana, tira }) {
     const v = new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
     rc.setFromCamera(v, cam);
     const o = rc.ray.origin, d = rc.ray.direction;
+    // 1) contra el cilindro (lado derecho)
     const A = d.x * d.x + d.z * d.z, B = 2 * (o.x * d.x + o.z * d.z), C = o.x * o.x + o.z * o.z - R * R;
     const t = (-B + Math.sqrt(B * B - 4 * A * C)) / (2 * A);
-    const p = o.clone().addScaledVector(d, t);
-    if (Math.abs(p.y) > alto / 2) return -1;
-    const ang = Math.atan2(p.x, -p.z);
+    let p = o.clone().addScaledVector(d, t);
+    let u = (Math.atan2(p.x, -p.z) - aCentro) * R;           // coordenada a lo largo del recorrido
+    if (u < 0) {
+      // 2) lado izquierdo: contra el plano recto
+      const nIn = new THREE.Vector3(-Math.sin(aCentro), 0, Math.cos(aCentro));
+      const tp = P0.clone().sub(o).dot(nIn) / d.dot(nIn);
+      p = o.clone().addScaledVector(d, tp);
+      u = p.clone().sub(P0).dot(Tg);
+    }
+    const e = ELASTICO * (1 + Math.min(Math.abs(st.velVista - AUTO), 3) * 0.35);
+    const f = (sv) => sv >= 0 ? R * sv : R * sv * (1 + e * suave(0, 0.85, -sv));
     for (let i = 0; i < N; i++) {
       if (!mallas[i].visible) continue;
-      let da = ang - mats[i].uniforms.uA.value;
-      da = Math.atan2(Math.sin(da), Math.cos(da));
-      if (Math.abs(da) < ancho / 2) return i;
+      const sc = mats[i].uniforms.uS.value;
+      if (u >= f(sc - ancho / 2) && u <= f(sc + ancho / 2) && Math.abs(p.y) < alto * 0.56) return i;
     }
     return -1;
   }
+  function suave(a, b, x) { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); }
 
   // teclado: al enfocar un link oculto, el carrusel trae ese proyecto al centro
   tarjetas.forEach((tj, k) => tj.addEventListener('focus', () => {
@@ -268,13 +296,13 @@ function montar({ lista, tarjetas, marcar, plana, tira }) {
 
     // ubicar cada tarjeta sobre el cilindro (loop infinito: el ángulo da la vuelta)
     for (let i = 0; i < N; i++) {
-      let a = (i - st.pos) * paso;
-      a = a - Math.PI * 2 * Math.floor((a + Math.PI) / (Math.PI * 2)); // [-π, π)
-      a += aCentro;
+      let sI = (i - st.pos) * paso;
+      sI = sI - Math.PI * 2 * Math.floor((sI + Math.PI) / (Math.PI * 2)); // [-π, π): loop infinito
       const m = mats[i].uniforms;
-      m.uA.value = a;
+      m.uS.value = sI;
       m.uVel.value = vDef;
-      const atras = Math.abs(a) > Math.PI / 2 - ancho / 2 - 0.03; // detrás del plano de la cámara: no se dibuja
+      // a la derecha, detrás del plano de la cámara; a la izquierda, ya muy lejos: no se dibuja
+      const atras = sI > Math.PI / 2 - aCentro - ancho / 2 - 0.03 || sI < -2.2;
       mallas[i].visible = !atras;
       const otra = st.hover >= 0 && st.hover !== i ? 1 : 0;
       m.uDim.value += (otra - m.uDim.value) * (1 - Math.exp(-dt * 8));
