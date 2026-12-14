@@ -111,7 +111,10 @@
       .concat(p.final.map((s, i) => ({ src: s, alt: `${p.nombre}, vista ${i + 1}` })));
     fuentes.forEach((f, i) => {
       const c = el('div', 'capa');
-      c.append(img(f.src, f.alt, { sizes: '(max-width: 800px) 90vw, 55vw' }));
+      // mismo marco 4:5 para todas las vistas: la nueva tapa entera a la anterior
+      const cuadro = el('div', 'cuadro' + (i === 0 && p.bocetos[0] ? ' de-boceto' : ''));
+      cuadro.append(img(f.src, f.alt, { sizes: '(max-width: 800px) 90vw, 55vw' }));
+      c.append(cuadro);
       if (i > 0) c.style.opacity = '0';
       vis.append(c); capas.push(c);
     });
@@ -149,8 +152,15 @@
   fi.setAttribute('aria-labelledby', 'p-ficha');
   const fh = el('h2', null, 'Ficha'); fh.id = 'p-ficha';
   const dl = el('dl');
+  // los datos que faltan ([FALTA], [CONFIRMAR…]) solo se ven con ?borrador en la dirección
+  const borrador = /[?&]borrador\b/.test(location.search);
   Object.entries(Object.assign({ Año: p.anio, Materia: p.materia }, p.ficha)).forEach(([k, v]) => {
-    const dd = el('dd'); dd.append(conFaltantes(v));
+    let valor = String(v);
+    if (!borrador) {
+      valor = valor.replace(/\s*\[[^\]]*\]\s*/g, ' ').trim();
+      if (!valor) return; // el dato entero falta: no se muestra la fila
+    }
+    const dd = el('dd'); dd.append(conFaltantes(valor));
     dl.append(el('dt', null, k), dd);
   });
   fi.append(fh, dl);
@@ -234,11 +244,10 @@
         capas.forEach((c, j) => {
           const d = x - j;                      // <0 todavía no llega · 0 visible · >0 ya pasó
           // la capa nueva aparece encima de la anterior, que sigue entera hasta quedar tapada
-          const op = d < -1 ? 0 : d < 0 ? 1 + d : d < 1 ? 1 : 0;
+          const op = d < -0.35 ? 0 : d < 0 ? (d + 0.35) / 0.35 : d < 1 ? 1 : 0; // fundido corto
           c.style.opacity = op.toFixed(3);
           c.style.zIndex = String(j);
           c.style.transform = `translateY(${(Math.max(0, -d) * 8).toFixed(2)}%) scale(${(1 - Math.min(1, Math.max(0, d)) * 0.05).toFixed(3)})`;
-          c.style.filter = j === 0 && p.bocetos[0] ? `sepia(${Math.min(1, x).toFixed(2)})` : '';
         });
       }
     },
