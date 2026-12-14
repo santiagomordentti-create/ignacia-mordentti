@@ -26,7 +26,6 @@
   const intro = el('section', 'p-intro');
   intro.setAttribute('aria-labelledby', 'p-nombre');
   const iz = el('div');
-  iz.append(el('p', 'eyebrow', '01 — Para qué existe'));
   const h1 = el('h1', null, p.nombre); h1.id = 'p-nombre'; iz.append(h1);
   iz.append(el('p', 'bajada', p.bajada), el('p', 'uso', p.uso), el('p', 'quien', p.paraQuien));
   const meta = el('div', 'meta');
@@ -184,7 +183,7 @@
   // 1 · entrada
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.from(h1, { yPercent: 40, opacity: 0, duration: 1.3 })
-    .from(intro.querySelectorAll('.bajada, .uso, .quien, .meta, .eyebrow'), { y: 20, opacity: 0, duration: 1, stagger: 0.07 }, '-=1')
+    .from(intro.querySelectorAll('.bajada, .uso, .quien, .meta'), { y: 20, opacity: 0, duration: 1, stagger: 0.07 }, '-=1')
     .fromTo(fig, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut' }, 0.1)
     .from(fig.querySelector('img'), { scale: 1.25, duration: 2 }, 0.1);
 
