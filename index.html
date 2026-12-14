@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ignacia Mordentti — Diseñadora industrial</title>
+  <meta name="description" content="Portfolio de Ignacia Mordentti, diseñadora industrial en Buenos Aires. Mobiliario, producto y packaging: del primer boceto al objeto terminado.">
+  <link rel="canonical" href="https://ignacia-mordentti.vercel.app/">
+  <meta name="theme-color" content="#F3ECDF">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Ignacia Mordentti — Diseñadora industrial">
+  <meta property="og:description" content="Del primer boceto al objeto terminado. Mobiliario, producto y packaging.">
+  <meta property="og:image" content="https://ignacia-mordentti.vercel.app/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#proyectos">Saltar a los proyectos</a>
+
+  <header class="topbar">
+    <a class="marca" href="#inicio">Ignacia Mordentti<span>Diseño industrial</span></a>
+    <nav aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1 · HERO -->
+    <section class="hero" id="inicio" aria-label="Presentación">
+      <h1>
+        <span class="linea"><span>Ignacia</span></span>
+        <span class="linea"><span><em>Mordentti</em></span></span>
+      </h1>
+      <svg class="trazo" viewBox="0 0 760 40" aria-hidden="true">
+        <path d="M4 26 C90 10 160 34 250 22 S420 6 520 20 S680 30 756 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <p class="rol">Diseñadora industrial</p>
+      <a class="bajar" href="#proyectos">Bajá ↓</a>
+    </section>
+
+    <!-- 2 · PROYECTOS -->
+    <section class="proyectos" id="proyectos" aria-labelledby="t-proyectos">
+      <div class="tira-wrap">
+        <div class="tira-cabecera">
+          <h2 id="t-proyectos">Proyectos</h2>
+          <p>Scrolleá o arrastrá para recorrer. Tocá un objeto para ver cómo se hizo.</p>
+        </div>
+        <div class="tira" id="tira" aria-label="Galería de proyectos">
+          <div class="tira-pista" id="pista"></div>
+        </div>
+        <div class="tira-pie">
+          <p class="ayuda">Del primer boceto al objeto terminado.</p>
+          <p class="actual" aria-live="polite"><b id="actual-nombre"></b> <span id="actual-meta"></span></p>
+          <p class="contador" id="contador"></p>
+        </div>
+      </div>
+
+      <div class="lista">
+        <h3 class="sr-only">Todos los proyectos</h3>
+        <ol id="lista"></ol>
+      </div>
+    </section>
+
+    <!-- 3 · SOBRE MÍ -->
+    <section class="sobre" id="sobre" aria-labelledby="t-sobre">
+      <figure class="lamina-foto" style="margin:0">
+        <!-- Cuando haya foto: reemplazar el div.marco por
+             <img src="assets/img/ignacia.webp" alt="Ignacia Mordentti en su taller" width="800" height="1000" loading="lazy"> -->
+        <div class="marco" role="img" aria-label="Lugar para la foto de Ignacia">[FOTO DE IGNACIA]</div>
+      </figure>
+      <div>
+        <h2 id="t-sobre">Sobre mí</h2>
+        <p class="destacada">Soy Ignacia, diseñadora industrial en Buenos Aires.</p>
+        <div class="texto">
+          <p>Entiendo el diseño como un proceso completo, del primer boceto a la producción, donde idea, materialidad y fabricación se piensan juntas.</p>
+          <p>En cada proyecto, académico o real, busco lo mismo: soluciones claras, con oficio y una intención que sostenga cada decisión.</p>
+        </div>
+        <dl>
+          <dt>Ubicación</dt><dd>Buenos Aires, Argentina</dd>
+          <dt>Formación</dt><dd>Diseño Industrial · Universidad de Palermo</dd>
+          <dt>Estado</dt><dd>Abierta a colaboraciones</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 4 · CONTACTO -->
+    <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+      <h2 id="t-contacto">¿Hacemos algo <em>juntos</em>?</h2>
+      <svg class="trazo" viewBox="0 0 520 30" aria-hidden="true">
+        <path d="M3 18 C70 4 130 28 220 14 S380 4 517 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="contacto-grid">
+        <div>
+          <p style="max-width:28rem;color:var(--arena)">Si tenés un proyecto en mente, una idea para desarrollar o querés colaborar, escribime.</p>
+          <ul class="links-contacto" style="margin-top:2rem">
+            <li><a href="mailto:ignaciamordentti@gmail.com">ignaciamordentti@gmail.com <span>Mail ↗</span></a></li>
+            <li><a href="https://www.instagram.com/ignaciaportfolio_/" target="_blank" rel="noopener">@ignaciaportfolio_ <span>Instagram ↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/ignacia-mordentti" target="_blank" rel="noopener">Ignacia Mordentti <span>LinkedIn ↗</span></a></li>
+          </ul>
+        </div>
+        <form class="mensaje" id="form" novalidate>
+          <label>Tu nombre<input name="nombre" autocomplete="name" required></label>
+          <label>Tu mail<input name="email" type="email" autocomplete="email" required></label>
+          <label>Contame tu proyecto<textarea name="mensaje" required></textarea></label>
+          <p class="error" id="form-error" role="alert"></p>
+          <div><button class="btn" type="submit">Enviar mensaje →</button></div>
+          <p class="nota">Se abre tu app de mail con el mensaje listo para enviar.</p>
+        </form>
+      </div>
+      <div class="pie"><span>© 2026 Ignacia Mordentti</span><span>Buenos Aires, Argentina</span></div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="assets/js/comun.js"></script>
+  <script src="assets/js/inicio.js"></script>
+</body>
+</html>

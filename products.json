@@ -1,0 +1,274 @@
+{
+  "_ayuda": "Cada producto es un objeto de la lista 'productos'. Para sumar uno nuevo: copiá un bloque, cambiá los textos y poné las imágenes en /products/<slug>/final, /proceso y /bocetos (en .webp, con versión -sm.webp de 800px). 'modelo' es opcional: ruta a un .glb. Lo que esté entre [CORCHETES] es un dato que falta completar.",
+  "productos": [
+    {
+      "slug": "bruma",
+      "nombre": "Bruma",
+      "categoria": "Mobiliario",
+      "anio": "2024",
+      "materia": "Diseño de Productos II · Cátedra Zamborlini · Asist. Iara Nomberg",
+      "tipo": "Proyecto académico",
+      "bajada": "Perchero de dormitorio de uso individual",
+      "uso": "Bruma es un perchero inspirado en la caída del agua de una cascada. Su diseño se genera a partir de formas y líneas fluidas, con materiales específicos que logran comunicar las transparencias, caídas y formas orgánicas del concepto.",
+      "paraQuien": "Para el dormitorio, de uso individual.",
+      "portada": "products/bruma/final/final-02",
+      "cabecera": "products/bruma/final/final-01",
+      "bocetos": [
+        { "src": "products/bruma/bocetos/boceto-01", "nota": "Boceto de la silueta" },
+        { "src": "products/bruma/bocetos/vistas-01", "nota": "Vistas: 1500 de alto y 440 de ancho" }
+      ],
+      "proceso": [
+        { "src": "products/bruma/proceso/proceso-01", "nota": "Las placas de pino en el banco de trabajo" },
+        { "src": "products/bruma/proceso/proceso-02", "nota": "Prueba de color sobre la madera" },
+        { "src": "products/bruma/proceso/proceso-03", "nota": "Piezas pintadas y vinilo esmerilado" },
+        { "src": "products/bruma/proceso/proceso-04", "nota": "Piezas cortadas en el taller" },
+        { "src": "products/bruma/proceso/detalles-01", "nota": "Ganchos deslizantes, encastre de tubos y encastre de placa" }
+      ],
+      "decisiones": [
+        "Ganchos deslizantes",
+        "Encastre de tubos",
+        "Encastre de placa, para estructura y uso",
+        "Diseño del gancho y vinilo esmerilado"
+      ],
+      "final": [
+        "products/bruma/final/final-01",
+        "products/bruma/final/final-02",
+        "products/bruma/final/final-03"
+      ],
+      "partes": [
+        { "nombre": "Estructura", "detalle": "Madera de pino" },
+        { "nombre": "Barras", "detalle": "Tubos de acrílico Ø30" },
+        { "nombre": "Ganchos", "detalle": "Plástico inyectado" }
+      ],
+      "ficha": {
+        "Materiales": "Madera de pino, tubos de acrílico Ø30 y plástico inyectado",
+        "Medidas": "1500 × 440 (alto × ancho, según vistas) [CONFIRMAR UNIDAD Y PROFUNDIDAD]"
+      },
+      "modelo": null
+    },
+    {
+      "slug": "tizana",
+      "nombre": "Tizana",
+      "categoria": "Mobiliario",
+      "anio": "2025",
+      "materia": "Materiales y Procesos II · Cátedra Gastón Girod",
+      "tipo": "Proyecto académico",
+      "bajada": "Una pausa de café y lectura",
+      "uso": "Mesa auxiliar pensada para acompañar tus momentos de lectura y café. Está fabricada en madera maciza y cuenta con una forma que facilita guardar tus libros de manera cómoda y estética.",
+      "paraQuien": "Su diseño compacto y artesanal la hace práctica y armoniosa para cualquier espacio de estar.",
+      "portada": "products/tizana/final/final-05",
+      "cabecera": "products/tizana/final/final-01",
+      "bocetos": [
+        { "src": "products/tizana/bocetos/explotada-01", "nota": "Explotada y encastres: molduras, tarugado y dentado" }
+      ],
+      "proceso": [
+        { "src": "products/tizana/proceso/proceso-01", "nota": "El taller" },
+        { "src": "products/tizana/proceso/proceso-02", "nota": "La estructura en pino, antes del acabado" },
+        { "src": "products/tizana/proceso/proceso-03", "nota": "Revisando el plano en el banco" },
+        { "src": "products/tizana/proceso/proceso-04", "nota": "Acabado con Cetol satinado" },
+        { "src": "products/tizana/proceso/proceso-05", "nota": "Aplicando el acabado" }
+      ],
+      "decisiones": [
+        "Molduras para alojar el vidrio",
+        "Uniones tarugadas",
+        "Encastre dentado en la base"
+      ],
+      "final": [
+        "products/tizana/final/final-01",
+        "products/tizana/final/final-04",
+        "products/tizana/final/final-05",
+        "products/tizana/final/final-02"
+      ],
+      "video": { "src": "products/tizana/final/en-uso", "nota": "La mesa en uso" },
+      "partes": [
+        { "nombre": "Estructura", "detalle": "Madera maciza de pino" },
+        { "nombre": "Acabado", "detalle": "Cetol, satinado" },
+        { "nombre": "Tapa", "detalle": "Vidrio incoloro de 3 mm" }
+      ],
+      "ficha": {
+        "Materiales": "Madera maciza de pino, acabado Cetol satinado y vidrio incoloro de 3 mm",
+        "Medidas": "[FALTA]"
+      },
+      "modelo": null
+    },
+    {
+      "slug": "domus",
+      "nombre": "Domus",
+      "categoria": "Producto",
+      "anio": "2025",
+      "materia": "Diseño de Productos II · Cátedra Andrés Ferrero · Asist. Tatiana Zapozko",
+      "tipo": "Proyecto académico",
+      "bajada": "Cafetera prensa",
+      "uso": "El diseño nace de la fusión entre la matemática orgánica, la herencia histórica y el ritual contemporáneo. Se inspira en tres ejes conceptuales: el diagrama de Voronoi, las construcciones romanas y el ritual del café.",
+      "paraQuien": "Una cafetera de prensa francesa de 350 ml para el ritual del café en casa.",
+      "portada": "products/domus/final/final-02",
+      "cabecera": "products/domus/final/final-02",
+      "bocetos": [
+        { "src": "products/domus/bocetos/boceto-01", "nota": "Boceto de la cafetera" }
+      ],
+      "proceso": [
+        { "src": "products/domus/proceso/despiece-01", "nota": "Despiece: tapa, vaso, asa, filtro y base" },
+        { "video": "products/domus/proceso/impresion-3d", "nota": "La base, impresa en 3D en PLA negro" },
+        { "src": "products/domus/proceso/modo-de-uso-01", "nota": "Modo de uso en cinco pasos" }
+      ],
+      "decisiones": [
+        "Base, émbolo y asa impresos en 3D",
+        "Patrón inspirado en el diagrama de Voronoi",
+        "Cuerpo de vidrio y filtro estándar"
+      ],
+      "final": [
+        "products/domus/final/final-02",
+        "products/domus/final/final-01"
+      ],
+      "video": { "src": "products/domus/final/giro", "nota": "Render del objeto" },
+      "partes": [
+        { "nombre": "Tapa", "detalle": "PLA negro" },
+        { "nombre": "Vaso", "detalle": "Vidrio" },
+        { "nombre": "Asa", "detalle": "PLA negro, impresa en 3D" },
+        { "nombre": "Filtro", "detalle": "Estándar" },
+        { "nombre": "Base", "detalle": "PLA negro, impresa en 3D" }
+      ],
+      "pasos": [
+        "Agregar café molido",
+        "Verter el agua a 95°",
+        "Dejar infusionar unos minutos",
+        "Presionar el émbolo hacia abajo",
+        "Servir y disfrutar"
+      ],
+      "ficha": {
+        "Capacidad": "350 ml",
+        "Materiales": "Cuerpo de vidrio; base, émbolo y asa en PLA negro; filtro estándar",
+        "Fabricación": "Impresión 3D",
+        "Medidas": "[FALTA]"
+      },
+      "modelo": null
+    },
+    {
+      "slug": "set-de-terere",
+      "nombre": "Set de Tereré",
+      "categoria": "Producto",
+      "anio": "2026",
+      "materia": "Diseño de Productos IV · Doc. Pedro F. Erramouspe",
+      "tipo": "Proyecto académico · para Taragüí",
+      "bajada": "Termo, pico y vaso en un solo objeto",
+      "uso": "Set completo de tereré diseñado para llevar a cualquier lugar. Termo, pico y vaso integrados en un solo objeto compacto, liviano y fácil de usar.",
+      "paraQuien": "Para tomar tereré fuera de casa, pensado para la marca Taragüí.",
+      "portada": "products/set-de-terere/final/final-01",
+      "cabecera": "products/set-de-terere/final/final-02",
+      "bocetos": [
+        { "src": "products/set-de-terere/bocetos/secuencia-de-uso-01", "nota": "Secuencia de uso, dibujada a mano en cuatro pasos" }
+      ],
+      "proceso": [
+        { "src": "products/set-de-terere/proceso/proceso-01", "nota": "Producto y despiece" },
+        { "src": "products/set-de-terere/final/final-04", "nota": "El termo: contenedor de jugo y agarre" },
+        { "src": "products/set-de-terere/final/final-03", "nota": "El pico: a rosca, con tapa para verter" }
+      ],
+      "decisiones": [
+        "Tapa y vaso traslúcidos que guardan la bombilla y la yerba",
+        "Pico a rosca con tapa para verter",
+        "Termo que funciona como contenedor y como agarre"
+      ],
+      "final": [
+        "products/set-de-terere/final/final-06",
+        "products/set-de-terere/final/final-05",
+        "products/set-de-terere/final/final-02",
+        "products/set-de-terere/final/final-01"
+      ],
+      "video": { "src": "products/set-de-terere/final/detalles", "nota": "Render de las piezas" },
+      "partes": [
+        { "nombre": "Tapa y vaso", "detalle": "Traslúcido, contiene la bombilla y la yerba para su uso" },
+        { "nombre": "Pico", "detalle": "A rosca y con tapa para verter" },
+        { "nombre": "Termo", "detalle": "Contenedor de jugo y agarre" }
+      ],
+      "ficha": {
+        "Marca": "Taragüí",
+        "Materiales": "[FALTA]",
+        "Medidas": "[FALTA]"
+      },
+      "modelo": null
+    },
+    {
+      "slug": "aceite-havanna",
+      "nombre": "Aceite Havanna",
+      "categoria": "Producto y marca",
+      "anio": "2026",
+      "materia": "Taller de Producción IV · Cátedra Juan Musante",
+      "tipo": "Proyecto académico · para Havanna",
+      "bajada": "Aceite de oliva extra virgen",
+      "uso": "La robustez del vidrio y el corcho, con el detalle de la correa de cuero, vincula el objeto a la tradición de la talabartería local. Su forma y el apoyo transforman el acto de verter en un gesto táctil y cercano, que remite al trabajo artesanal y al paisaje del territorio.",
+      "paraQuien": "El concepto se construye desde una mirada local: el reconocimiento del territorio argentino, que genera cercanía, pertenencia y conexión cultural.",
+      "portada": "products/aceite-havanna/final/final-02",
+      "cabecera": "products/aceite-havanna/final/final-04",
+      "bocetos": [],
+      "proceso": [
+        { "src": "products/aceite-havanna/proceso/partes-01", "nota": "Corcho, cordón de cuero, cápsula con precinto, vidrio soplado y serigrafía metálica" },
+        { "src": "products/aceite-havanna/final/final-01", "nota": "Exhibición en el local: una estética artesanal, exclusiva y sofisticada" }
+      ],
+      "decisiones": [
+        "Verticalidad, fluidez y gestualidad",
+        "Correa de cuero que remite a la talabartería",
+        "Marca serigrafiada y etiqueta con información nutricional"
+      ],
+      "final": [
+        "products/aceite-havanna/final/final-03",
+        "products/aceite-havanna/final/final-02",
+        "products/aceite-havanna/final/final-04"
+      ],
+      "partes": [
+        { "nombre": "Corcho", "detalle": "Cierre" },
+        { "nombre": "Cordón de cuero", "detalle": "Tradición de la talabartería local" },
+        { "nombre": "Cápsula de sobretapado", "detalle": "Con precinto" },
+        { "nombre": "Vidrio soplado", "detalle": "En molde" },
+        { "nombre": "Etiqueta", "detalle": "Con información nutricional" },
+        { "nombre": "Serigrafía", "detalle": "Metálica" }
+      ],
+      "ficha": {
+        "Materiales": "Vidrio soplado en molde, corcho, cordón de cuero y serigrafía metálica",
+        "Capacidad": "[FALTA]",
+        "Medidas": "[FALTA]"
+      },
+      "modelo": null
+    },
+    {
+      "slug": "doggy-bag",
+      "nombre": "Doggy Bag",
+      "categoria": "Packaging",
+      "anio": "2026",
+      "materia": "Taller de Producción IV · Cátedra Musante",
+      "tipo": "Proyecto académico · para BAO kitchen",
+      "bajada": "Caja para llevar la comida que sobra",
+      "uso": "Para el momento en que el cliente quiere llevarse el resto de su comida. Una forma rectangular compacta, pensada para contener la comida, con los palitos chinos integrados en los laterales y una manija troquelada en la tapa para transportarla.",
+      "paraQuien": "Para BAO kitchen, un restaurante de comida china.",
+      "portada": "products/doggy-bag/final/final-02",
+      "cabecera": "products/doggy-bag/final/final-01",
+      "bocetos": [
+        { "src": "products/doggy-bag/bocetos/desarrollo-plano-01", "nota": "Desarrollo plano: una única pieza troquelada de cartón" }
+      ],
+      "proceso": [
+        { "src": "products/doggy-bag/final/final-03", "nota": "Interior: base amplia y profunda" },
+        { "src": "products/doggy-bag/final/final-04", "nota": "Cierre con dos solapas que se encastran hacia adentro" }
+      ],
+      "decisiones": [
+        "Una sola pieza troquelada que integra base, laterales, tapa y solapas",
+        "Palitos chinos integrados al envase",
+        "Manija troquelada en la tapa"
+      ],
+      "final": [
+        "products/doggy-bag/final/final-01",
+        "products/doggy-bag/final/final-02",
+        "products/doggy-bag/final/final-04"
+      ],
+      "partes": [
+        { "nombre": "Exterior", "detalle": "Forma rectangular compacta con manija troquelada" },
+        { "nombre": "Laterales", "detalle": "Palitos chinos integrados" },
+        { "nombre": "Interior", "detalle": "Base amplia y profunda" },
+        { "nombre": "Cierre", "detalle": "Dos solapas que se encastran hacia adentro" }
+      ],
+      "ficha": {
+        "Material": "Cartón troquelado, de una sola pieza",
+        "Medidas": "[FALTA]"
+      },
+      "modelo": null
+    }
+  ]
+}
