@@ -1,4 +1,4 @@
-/* Página principal: hero, datos de proyectos, lista, sobre mí y contacto.
+/* Página principal: hero, datos de proyectos, sobre mí y contacto.
    El carrusel 3D vive en carrusel.js (módulo con Three.js). */
 (async function () {
   const { reducido, productos, img, dibujar, hayGsap } = window.IM;
@@ -18,21 +18,6 @@
   /* ---------- DATOS ---------- */
   const lista = await productos();
   const fmt = (i) => String(i + 1).padStart(2, '0');
-
-  // lista simple
-  const ol = document.getElementById('lista');
-  lista.forEach((p, i) => {
-    const li = document.createElement('li');
-    li.innerHTML = `<a href="/proyectos/${p.slug}"><span class="num">${fmt(i)}</span><span class="nom"></span><span class="cat"></span><span class="an"></span></a>`;
-    li.querySelector('.nom').textContent = p.nombre;
-    li.querySelector('.cat').textContent = p.categoria;
-    li.querySelector('.an').textContent = p.anio;
-    ol.appendChild(li);
-  });
-  if (animar) {
-    gsap.from('#lista li', { opacity: 0, y: 24, duration: 0.9, stagger: 0.07, ease: 'power3.out',
-      scrollTrigger: { trigger: '#lista', start: 'top 85%' } });
-  }
 
   /* ---------- TIRA: piezas compartidas con carrusel.js ---------- */
   const tira = document.getElementById('tira');
