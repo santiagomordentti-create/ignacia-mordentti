@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/proyectos/:slug", "destination": "/producto.html" }
+    { "source": "/proyectos/:slug", "destination": "/producto" }
   ],
   "headers": [
     {
