@@ -19,7 +19,6 @@
     { zona: '.sobre', pieza: 'muestras',   x: 96,  y: 70,   w: 'clamp(110px, 11vw, 170px)', rot: 18, vel: .4 },
     // zona Contacto: la cartulina negra
     { zona: '.contacto', pieza: 'cinta-tira', x: 2,  y: -1.2, w: 'clamp(100px, 10vw, 150px)', rot: -32, vel: 0, encima: true, movil: '90px' },
-    { zona: '.contacto', pieza: 'sobre',      x: 78, y: -9,   w: 'clamp(150px, 19vw, 290px)', rot: 9,   vel: -.5, movil: '120px' },
     { zona: '.contacto', pieza: 'hilo',       x: -6, y: 70,   w: 'clamp(110px, 12vw, 180px)', rot: 0,   vel: .4 },
     { zona: '.contacto', pieza: 'lapiz',      x: 100.5, y: 34,   w: 'clamp(14px, 1.5vw, 22px)',  rot: -10, vel: -.4 },
   ];
