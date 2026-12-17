@@ -104,9 +104,7 @@
   const rNota = el('p', 'rollo-nota', p.proceso[0].nota);
   rNota.setAttribute('aria-live', 'polite');
   indicador.append(rNota);
-  const dec = el('div', 'decisiones');
-  p.decisiones.forEach((d) => dec.append(el('span', null, d)));
-  pieR.append(el('span', 'rollo-hueco'), indicador, dec);
+  pieR.append(indicador);
   rpin.append(cab, cinta, pieR);
   rollo.append(rpin);
   proc.append(rollo);
@@ -291,7 +289,6 @@
   const soltarR = () => { if (arr) { cinta.classList.remove('arrastrando'); arr = null; } };
   window.addEventListener('pointerup', soltarR);
   window.addEventListener('pointercancel', soltarR);
-  gsap.from(dec.children, { opacity: 0, y: 10, stagger: 0.06, duration: 0.6, scrollTrigger: { trigger: rpin, start: 'top 40%' } });
 
   // 3 · escenario fijo: el objeto se revela / rota mientras pasan las partes
   const pasosEsc = Math.max(capas.length, lis.length, 3);
