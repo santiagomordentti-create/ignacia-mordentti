@@ -29,7 +29,11 @@
   const h1 = el('h1', null, p.nombre); h1.id = 'p-nombre'; iz.append(h1);
   iz.append(el('p', 'bajada', p.bajada), el('p', 'uso', p.uso), el('p', 'quien', p.paraQuien));
   const meta = el('div', 'meta');
-  [p.categoria, p.anio, p.tipo, p.materia].forEach((m) => meta.append(el('span', null, m)));
+  const borradorMeta = /[?&]borrador\b/.test(location.search);
+  [p.categoria, p.anio, p.tipo, p.materia]
+    .map((m) => (borradorMeta ? String(m || '') : String(m || '').replace(/\s*\[[^\]]*\]\s*/g, ' ').trim()))
+    .filter(Boolean)
+    .forEach((m) => meta.append(el('span', null, m)));
   iz.append(meta);
   const fig = el('figure', 'imagen'); fig.style.margin = '0';
   fig.append(img(p.cabecera, `${p.nombre}: ${p.bajada}`, { eager: true, sizes: '(max-width: 800px) 100vw, 45vw' }));
@@ -186,7 +190,7 @@
     epin.style.height = 'auto';
     vis.style.cssText = 'height:auto;display:grid;gap:1rem';
     capas.forEach((c) => { c.style.cssText = 'position:relative;opacity:1'; });
-    if (p.modelo) import('/assets/js/modelo3d.js').then((m) => m.montar(vis, p.modelo, { estatico: true }));
+    if (p.modelo) { vis.style.height = '60svh'; vis.style.position = 'relative'; import('/assets/js/modelo3d.js').then((m) => m.montar(vis, p.modelo, { estatico: true, etiqueta: `Modelo 3D de ${p.nombre}` })); }
     return;
   }
 
@@ -257,7 +261,7 @@
     const io = new IntersectionObserver(async ([en]) => {
       if (!en.isIntersecting) return; io.disconnect();
       const m = await import('/assets/js/modelo3d.js');
-      modelo = await m.montar(vis, p.modelo, { partes: p.partes.length });
+      modelo = await m.montar(vis, p.modelo, { etiqueta: `Modelo 3D de ${p.nombre}` });
     }, { rootMargin: '600px' });
     io.observe(vis);
   }

@@ -2,6 +2,124 @@
   "_ayuda": "Cada producto es un objeto de la lista 'productos'. Para sumar uno nuevo: copiá un bloque, cambiá los textos y poné las imágenes en /products/<slug>/final, /proceso y /bocetos (en .webp, con versión -sm.webp de 800px). 'modelo' es opcional: ruta a un .glb. Lo que esté entre [CORCHETES] es un dato que falta completar.",
   "productos": [
     {
+      "slug": "haze",
+      "nombre": "Haze",
+      "categoria": "Producto",
+      "anio": "2026",
+      "materia": "[FALTA]",
+      "tipo": "Propuesta para Café Martínez",
+      "bajada": "Organizador de mesa",
+      "uso": "Concebido a partir de la experiencia sensorial del aroma y el olor del café, priorizando la optimización del espacio en las mesas de salón, la identidad de la marca corporativa y la durabilidad.",
+      "paraQuien": "Diseñado para las mesas de Café Martínez: ordena, comunica y representa la esencia de la marca. Servilletas, sobres, publicidad y más, ordenado y siempre a mano.",
+      "portada": "products/haze/final/final-04",
+      "cabecera": "products/haze/final/final-04",
+      "bocetos": [
+        {
+          "src": "products/haze/bocetos/boceto-01",
+          "nota": "El trazo: la forma sale de una sola lámina que se pliega"
+        },
+        {
+          "src": "products/haze/bocetos/boceto-02",
+          "nota": "El boceto toma el color y la gráfica de la marca"
+        },
+        {
+          "src": "products/haze/bocetos/boceto-03",
+          "nota": "Del boceto al render"
+        }
+      ],
+      "proceso": [
+        {
+          "video": "products/haze/proceso/proto-1",
+          "nota": "Primer prototipo en chapa: las piezas encastran"
+        },
+        {
+          "video": "products/haze/proceso/proto-2",
+          "nota": "Pintura de las piezas"
+        },
+        {
+          "video": "products/haze/proceso/proto-3",
+          "nota": "Recortando la gráfica del QR"
+        },
+        {
+          "src": "products/haze/proceso/proceso-02",
+          "nota": "El prototipo pintado, con gráfica, número de mesa y QR"
+        },
+        {
+          "video": "products/haze/proceso/proto-4",
+          "nota": "Probando el QR con el celular"
+        }
+      ],
+      "decisiones": [
+        "Una forma que ordena servilletas, sobres y publicidad",
+        "Número de mesa y QR en la base",
+        "Tres colores: negro, blanco y verde"
+      ],
+      "final": [
+        "products/haze/final/final-01",
+        "products/haze/final/final-05",
+        "products/haze/final/final-06",
+        "products/haze/final/final-02",
+        "products/haze/final/final-03",
+        "products/haze/final/final-07",
+        "products/haze/final/final-08",
+        "products/haze/final/final-09"
+      ],
+      "video": {
+        "src": "products/haze/final/animacion",
+        "nota": "Animación del producto"
+      },
+      "partes": [
+        {
+          "nombre": "Publicidad",
+          "detalle": "Display para comunicar promociones de la marca"
+        },
+        {
+          "nombre": "Servilletas",
+          "detalle": "Siempre a mano, en su lugar"
+        },
+        {
+          "nombre": "Sobres",
+          "detalle": "Ordenados al frente"
+        },
+        {
+          "nombre": "Número de mesa y QR",
+          "detalle": "Impresos en la base"
+        },
+        {
+          "nombre": "El pago",
+          "detalle": "La base lo sostiene sobre la mesa"
+        }
+      ],
+      "ficha": {
+        "Para": "Café Martínez",
+        "Colores": "Negro, blanco y verde",
+        "Material": "Chapa plegada y pintada [CONFIRMAR]",
+        "Medidas": "Aprox. 141 × 137 × 66 mm, según el modelo 3D [CONFIRMAR]"
+      },
+      "modelo": {
+        "src": "products/haze/modelo.glb",
+        "giro": 70,
+        "vuelta": 290,
+        "explotada": {
+          "Haze_Base_F": [
+            -0.32,
+            -0.1,
+            0
+          ],
+          "Grafica_Numero": [
+            -0.32,
+            -0.1,
+            0
+          ],
+          "Grafica_QR": [
+            -0.32,
+            -0.1,
+            0
+          ]
+        }
+      }
+    },
+    {
       "slug": "bruma",
       "nombre": "Bruma",
       "categoria": "Mobiliario",
@@ -14,15 +132,36 @@
       "portada": "products/bruma/final/final-02",
       "cabecera": "products/bruma/final/final-01",
       "bocetos": [
-        { "src": "products/bruma/bocetos/boceto-01", "nota": "Boceto de la silueta" },
-        { "src": "products/bruma/bocetos/vistas-01", "nota": "Vistas: 1500 de alto y 440 de ancho" }
+        {
+          "src": "products/bruma/bocetos/boceto-01",
+          "nota": "Boceto de la silueta"
+        },
+        {
+          "src": "products/bruma/bocetos/vistas-01",
+          "nota": "Vistas: 1500 de alto y 440 de ancho"
+        }
       ],
       "proceso": [
-        { "src": "products/bruma/proceso/proceso-01", "nota": "Las placas de pino en el banco de trabajo" },
-        { "src": "products/bruma/proceso/proceso-02", "nota": "Prueba de color sobre la madera" },
-        { "src": "products/bruma/proceso/proceso-03", "nota": "Piezas pintadas y vinilo esmerilado" },
-        { "src": "products/bruma/proceso/proceso-04", "nota": "Piezas cortadas en el taller" },
-        { "src": "products/bruma/proceso/detalles-01", "nota": "Ganchos deslizantes, encastre de tubos y encastre de placa" }
+        {
+          "src": "products/bruma/proceso/proceso-01",
+          "nota": "Las placas de pino en el banco de trabajo"
+        },
+        {
+          "src": "products/bruma/proceso/proceso-02",
+          "nota": "Prueba de color sobre la madera"
+        },
+        {
+          "src": "products/bruma/proceso/proceso-03",
+          "nota": "Piezas pintadas y vinilo esmerilado"
+        },
+        {
+          "src": "products/bruma/proceso/proceso-04",
+          "nota": "Piezas cortadas en el taller"
+        },
+        {
+          "src": "products/bruma/proceso/detalles-01",
+          "nota": "Ganchos deslizantes, encastre de tubos y encastre de placa"
+        }
       ],
       "decisiones": [
         "Ganchos deslizantes",
@@ -36,9 +175,18 @@
         "products/bruma/final/final-03"
       ],
       "partes": [
-        { "nombre": "Estructura", "detalle": "Madera de pino" },
-        { "nombre": "Barras", "detalle": "Tubos de acrílico Ø30" },
-        { "nombre": "Ganchos", "detalle": "Plástico inyectado" }
+        {
+          "nombre": "Estructura",
+          "detalle": "Madera de pino"
+        },
+        {
+          "nombre": "Barras",
+          "detalle": "Tubos de acrílico Ø30"
+        },
+        {
+          "nombre": "Ganchos",
+          "detalle": "Plástico inyectado"
+        }
       ],
       "ficha": {
         "Materiales": "Madera de pino, tubos de acrílico Ø30 y plástico inyectado",
@@ -59,14 +207,32 @@
       "portada": "products/tizana/final/final-05",
       "cabecera": "products/tizana/final/final-01",
       "bocetos": [
-        { "src": "products/tizana/bocetos/explotada-01", "nota": "Explotada y encastres: molduras, tarugado y dentado" }
+        {
+          "src": "products/tizana/bocetos/explotada-01",
+          "nota": "Explotada y encastres: molduras, tarugado y dentado"
+        }
       ],
       "proceso": [
-        { "src": "products/tizana/proceso/proceso-01", "nota": "El taller" },
-        { "src": "products/tizana/proceso/proceso-02", "nota": "La estructura en pino, antes del acabado" },
-        { "src": "products/tizana/proceso/proceso-03", "nota": "Revisando el plano en el banco" },
-        { "src": "products/tizana/proceso/proceso-04", "nota": "Acabado con Cetol satinado" },
-        { "src": "products/tizana/proceso/proceso-05", "nota": "Aplicando el acabado" }
+        {
+          "src": "products/tizana/proceso/proceso-01",
+          "nota": "El taller"
+        },
+        {
+          "src": "products/tizana/proceso/proceso-02",
+          "nota": "La estructura en pino, antes del acabado"
+        },
+        {
+          "src": "products/tizana/proceso/proceso-03",
+          "nota": "Revisando el plano en el banco"
+        },
+        {
+          "src": "products/tizana/proceso/proceso-04",
+          "nota": "Acabado con Cetol satinado"
+        },
+        {
+          "src": "products/tizana/proceso/proceso-05",
+          "nota": "Aplicando el acabado"
+        }
       ],
       "decisiones": [
         "Molduras para alojar el vidrio",
@@ -79,11 +245,23 @@
         "products/tizana/final/final-05",
         "products/tizana/final/final-02"
       ],
-      "video": { "src": "products/tizana/final/en-uso", "nota": "La mesa en uso" },
+      "video": {
+        "src": "products/tizana/final/en-uso",
+        "nota": "La mesa en uso"
+      },
       "partes": [
-        { "nombre": "Estructura", "detalle": "Madera maciza de pino" },
-        { "nombre": "Acabado", "detalle": "Cetol, satinado" },
-        { "nombre": "Tapa", "detalle": "Vidrio incoloro de 3 mm" }
+        {
+          "nombre": "Estructura",
+          "detalle": "Madera maciza de pino"
+        },
+        {
+          "nombre": "Acabado",
+          "detalle": "Cetol, satinado"
+        },
+        {
+          "nombre": "Tapa",
+          "detalle": "Vidrio incoloro de 3 mm"
+        }
       ],
       "ficha": {
         "Materiales": "Madera maciza de pino, acabado Cetol satinado y vidrio incoloro de 3 mm",
@@ -104,12 +282,24 @@
       "portada": "products/domus/final/final-02",
       "cabecera": "products/domus/final/final-02",
       "bocetos": [
-        { "src": "products/domus/bocetos/boceto-01", "nota": "Boceto de la cafetera" }
+        {
+          "src": "products/domus/bocetos/boceto-01",
+          "nota": "Boceto de la cafetera"
+        }
       ],
       "proceso": [
-        { "src": "products/domus/proceso/despiece-01", "nota": "Despiece: tapa, vaso, asa, filtro y base" },
-        { "video": "products/domus/proceso/impresion-3d", "nota": "La base, impresa en 3D en PLA negro" },
-        { "src": "products/domus/proceso/modo-de-uso-01", "nota": "Modo de uso en cinco pasos" }
+        {
+          "src": "products/domus/proceso/despiece-01",
+          "nota": "Despiece: tapa, vaso, asa, filtro y base"
+        },
+        {
+          "video": "products/domus/proceso/impresion-3d",
+          "nota": "La base, impresa en 3D en PLA negro"
+        },
+        {
+          "src": "products/domus/proceso/modo-de-uso-01",
+          "nota": "Modo de uso en cinco pasos"
+        }
       ],
       "decisiones": [
         "Base, émbolo y asa impresos en 3D",
@@ -120,13 +310,31 @@
         "products/domus/final/final-02",
         "products/domus/final/final-01"
       ],
-      "video": { "src": "products/domus/final/giro", "nota": "Render del objeto" },
+      "video": {
+        "src": "products/domus/final/giro",
+        "nota": "Render del objeto"
+      },
       "partes": [
-        { "nombre": "Tapa", "detalle": "PLA negro" },
-        { "nombre": "Vaso", "detalle": "Vidrio" },
-        { "nombre": "Asa", "detalle": "PLA negro, impresa en 3D" },
-        { "nombre": "Filtro", "detalle": "Estándar" },
-        { "nombre": "Base", "detalle": "PLA negro, impresa en 3D" }
+        {
+          "nombre": "Tapa",
+          "detalle": "PLA negro"
+        },
+        {
+          "nombre": "Vaso",
+          "detalle": "Vidrio"
+        },
+        {
+          "nombre": "Asa",
+          "detalle": "PLA negro, impresa en 3D"
+        },
+        {
+          "nombre": "Filtro",
+          "detalle": "Estándar"
+        },
+        {
+          "nombre": "Base",
+          "detalle": "PLA negro, impresa en 3D"
+        }
       ],
       "pasos": [
         "Agregar café molido",
@@ -156,12 +364,24 @@
       "portada": "products/set-de-terere/final/final-01",
       "cabecera": "products/set-de-terere/final/final-02",
       "bocetos": [
-        { "src": "products/set-de-terere/bocetos/secuencia-de-uso-01", "nota": "Secuencia de uso, dibujada a mano en cuatro pasos" }
+        {
+          "src": "products/set-de-terere/bocetos/secuencia-de-uso-01",
+          "nota": "Secuencia de uso, dibujada a mano en cuatro pasos"
+        }
       ],
       "proceso": [
-        { "src": "products/set-de-terere/proceso/proceso-01", "nota": "Producto y despiece" },
-        { "src": "products/set-de-terere/final/final-04", "nota": "El termo: contenedor de jugo y agarre" },
-        { "src": "products/set-de-terere/final/final-03", "nota": "El pico: a rosca, con tapa para verter" }
+        {
+          "src": "products/set-de-terere/proceso/proceso-01",
+          "nota": "Producto y despiece"
+        },
+        {
+          "src": "products/set-de-terere/final/final-04",
+          "nota": "El termo: contenedor de jugo y agarre"
+        },
+        {
+          "src": "products/set-de-terere/final/final-03",
+          "nota": "El pico: a rosca, con tapa para verter"
+        }
       ],
       "decisiones": [
         "Tapa y vaso traslúcidos que guardan la bombilla y la yerba",
@@ -174,11 +394,23 @@
         "products/set-de-terere/final/final-02",
         "products/set-de-terere/final/final-01"
       ],
-      "video": { "src": "products/set-de-terere/final/detalles", "nota": "Render de las piezas" },
+      "video": {
+        "src": "products/set-de-terere/final/detalles",
+        "nota": "Render de las piezas"
+      },
       "partes": [
-        { "nombre": "Tapa y vaso", "detalle": "Traslúcido, contiene la bombilla y la yerba para su uso" },
-        { "nombre": "Pico", "detalle": "A rosca y con tapa para verter" },
-        { "nombre": "Termo", "detalle": "Contenedor de jugo y agarre" }
+        {
+          "nombre": "Tapa y vaso",
+          "detalle": "Traslúcido, contiene la bombilla y la yerba para su uso"
+        },
+        {
+          "nombre": "Pico",
+          "detalle": "A rosca y con tapa para verter"
+        },
+        {
+          "nombre": "Termo",
+          "detalle": "Contenedor de jugo y agarre"
+        }
       ],
       "ficha": {
         "Marca": "Taragüí",
@@ -201,8 +433,14 @@
       "cabecera": "products/aceite-havanna/final/final-04",
       "bocetos": [],
       "proceso": [
-        { "src": "products/aceite-havanna/proceso/partes-01", "nota": "Corcho, cordón de cuero, cápsula con precinto, vidrio soplado y serigrafía metálica" },
-        { "src": "products/aceite-havanna/final/final-01", "nota": "Exhibición en el local: una estética artesanal, exclusiva y sofisticada" }
+        {
+          "src": "products/aceite-havanna/proceso/partes-01",
+          "nota": "Corcho, cordón de cuero, cápsula con precinto, vidrio soplado y serigrafía metálica"
+        },
+        {
+          "src": "products/aceite-havanna/final/final-01",
+          "nota": "Exhibición en el local: una estética artesanal, exclusiva y sofisticada"
+        }
       ],
       "decisiones": [
         "Verticalidad, fluidez y gestualidad",
@@ -215,12 +453,30 @@
         "products/aceite-havanna/final/final-04"
       ],
       "partes": [
-        { "nombre": "Corcho", "detalle": "Cierre" },
-        { "nombre": "Cordón de cuero", "detalle": "Tradición de la talabartería local" },
-        { "nombre": "Cápsula de sobretapado", "detalle": "Con precinto" },
-        { "nombre": "Vidrio soplado", "detalle": "En molde" },
-        { "nombre": "Etiqueta", "detalle": "Con información nutricional" },
-        { "nombre": "Serigrafía", "detalle": "Metálica" }
+        {
+          "nombre": "Corcho",
+          "detalle": "Cierre"
+        },
+        {
+          "nombre": "Cordón de cuero",
+          "detalle": "Tradición de la talabartería local"
+        },
+        {
+          "nombre": "Cápsula de sobretapado",
+          "detalle": "Con precinto"
+        },
+        {
+          "nombre": "Vidrio soplado",
+          "detalle": "En molde"
+        },
+        {
+          "nombre": "Etiqueta",
+          "detalle": "Con información nutricional"
+        },
+        {
+          "nombre": "Serigrafía",
+          "detalle": "Metálica"
+        }
       ],
       "ficha": {
         "Materiales": "Vidrio soplado en molde, corcho, cordón de cuero y serigrafía metálica",
@@ -242,11 +498,20 @@
       "portada": "products/doggy-bag/final/final-02",
       "cabecera": "products/doggy-bag/final/final-01",
       "bocetos": [
-        { "src": "products/doggy-bag/bocetos/desarrollo-plano-01", "nota": "Desarrollo plano: una única pieza troquelada de cartón" }
+        {
+          "src": "products/doggy-bag/bocetos/desarrollo-plano-01",
+          "nota": "Desarrollo plano: una única pieza troquelada de cartón"
+        }
       ],
       "proceso": [
-        { "src": "products/doggy-bag/final/final-03", "nota": "Interior: base amplia y profunda" },
-        { "src": "products/doggy-bag/final/final-04", "nota": "Cierre con dos solapas que se encastran hacia adentro" }
+        {
+          "src": "products/doggy-bag/final/final-03",
+          "nota": "Interior: base amplia y profunda"
+        },
+        {
+          "src": "products/doggy-bag/final/final-04",
+          "nota": "Cierre con dos solapas que se encastran hacia adentro"
+        }
       ],
       "decisiones": [
         "Una sola pieza troquelada que integra base, laterales, tapa y solapas",
@@ -259,10 +524,22 @@
         "products/doggy-bag/final/final-04"
       ],
       "partes": [
-        { "nombre": "Exterior", "detalle": "Forma rectangular compacta con manija troquelada" },
-        { "nombre": "Laterales", "detalle": "Palitos chinos integrados" },
-        { "nombre": "Interior", "detalle": "Base amplia y profunda" },
-        { "nombre": "Cierre", "detalle": "Dos solapas que se encastran hacia adentro" }
+        {
+          "nombre": "Exterior",
+          "detalle": "Forma rectangular compacta con manija troquelada"
+        },
+        {
+          "nombre": "Laterales",
+          "detalle": "Palitos chinos integrados"
+        },
+        {
+          "nombre": "Interior",
+          "detalle": "Base amplia y profunda"
+        },
+        {
+          "nombre": "Cierre",
+          "detalle": "Dos solapas que se encastran hacia adentro"
+        }
       ],
       "ficha": {
         "Material": "Cartón troquelado, de una sola pieza",
