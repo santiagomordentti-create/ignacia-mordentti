@@ -283,7 +283,6 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 }
 .rollo-cab { padding: 0 var(--pad); display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-16); }
 .rollo-cab h3 { font-size: var(--t-24); }
-.rollo-contador { font-size: var(--t-14); color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
 .rollo-cinta {
   --alto: min(50svh, 520px);
   --borde: 2.5rem;                     /* franja de película arriba y abajo de los fotogramas */

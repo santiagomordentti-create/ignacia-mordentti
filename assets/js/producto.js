@@ -79,8 +79,7 @@
   const rollo = el('div', 'rollo');
   const rpin = el('div', 'rollo-pin');
   const cab = el('div', 'rollo-cab');
-  const rCont = el('p', 'rollo-contador');
-  cab.append(el('h3', null, 'Del taller'), rCont);
+  cab.append(el('h3', null, 'Del taller'));
   const cinta = el('div', 'rollo-cinta');
   cinta.setAttribute('aria-label', 'Rollo con las fotos y videos del proceso');
   const pistaR = el('div', 'rollo-pista');
@@ -197,7 +196,6 @@
     rollo.classList.add('plano');
     cuadros.forEach((f) => { f.classList.add('activo'); const c = f.querySelector('figcaption'); c.className = 'fotograma-pie'; });
     indicador.remove();
-    rCont.textContent = `${fmt(cuadros.length - 1)} fotogramas`;
     epin.style.height = 'auto';
     vis.style.cssText = 'height:auto;display:grid;gap:1rem';
     capas.forEach((c) => { c.style.cssText = 'position:relative;opacity:1'; });
@@ -230,7 +228,6 @@
     if (k === activo) return;
     activo = k;
     cuadros.forEach((f, j) => f.classList.toggle('activo', j === k));
-    rCont.textContent = `${fmt(k)} / ${fmt(cuadros.length - 1)}`;
     // la flecha se dibuja y el texto se escribe de izquierda a derecha
     rNota.textContent = p.proceso[k].nota;
     const tallo = indicador.querySelector('.tallo'), punta = indicador.querySelector('.punta');
