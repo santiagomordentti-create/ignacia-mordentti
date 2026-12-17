@@ -10,7 +10,9 @@
        "Haze_Base_F": [-0.35, -0.12, 0]
      }
    }
-   Sin "explotada", cada pieza se aleja del centro sola. */
+   Sin "explotada", cada pieza se aleja del centro sola.
+   Además se puede girar arrastrando con el mouse o el dedo (con inercia), y con el mouse
+   encima el objeto lo sigue levemente. */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
@@ -96,19 +98,79 @@ export async function montar(contenedor, modelo, opts = {}) {
   medir();
   new ResizeObserver(medir).observe(contenedor);
 
-  let p = 0, pSuave = 0, visible = true;
+  /* ---------- girar con el mouse o el dedo ---------- */
+  const lienzo3d = renderer.domElement;
+  lienzo3d.style.touchAction = 'pan-y';      // en el celular, el scroll vertical sigue funcionando
+  lienzo3d.style.cursor = 'grab';
+  const mano = { yaw: 0, pitch: 0, vYaw: 0, vPitch: 0, arrastre: null, mira: { x: 0, y: 0 }, miraSuave: { x: 0, y: 0 } };
+  const PITCH_MAX = 0.6;
+  lienzo3d.addEventListener('pointerdown', (e) => {
+    mano.arrastre = { x: e.clientX, y: e.clientY, t: performance.now(), horiz: null, id: e.pointerId };
+    mano.vYaw = mano.vPitch = 0;
+  });
+  window.addEventListener('pointermove', (e) => {
+    const a = mano.arrastre;
+    const r = lienzo3d.getBoundingClientRect();
+    if (e.pointerType === 'mouse' && !a) {
+      // con el mouse encima, el objeto lo sigue levemente
+      const dentro = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      mano.mira.x = dentro ? ((e.clientX - r.left) / r.width - 0.5) * 2 : 0;
+      mano.mira.y = dentro ? ((e.clientY - r.top) / r.height - 0.5) * 2 : 0;
+    }
+    if (!a || e.pointerId !== a.id) return;
+    const dx = e.clientX - a.x, dy = e.clientY - a.y;
+    if (a.horiz === null && Math.hypot(dx, dy) > 4) {
+      // en pantallas táctiles, un gesto vertical se deja para el scroll de la página
+      a.horiz = e.pointerType === 'mouse' || Math.abs(dx) > Math.abs(dy);
+      if (a.horiz) { lienzo3d.style.cursor = 'grabbing'; try { lienzo3d.setPointerCapture(e.pointerId); } catch (_) {} }
+    }
+    if (!a.horiz) return;
+    const ahora = performance.now(), dt = Math.max(8, ahora - a.t) / 1000;
+    const k = 6 / Math.max(300, r.width);    // un ancho del visor ≈ una vuelta
+    const dYaw = dx * k, dPitch = e.pointerType === 'mouse' ? dy * k * 0.6 : 0;
+    mano.yaw += dYaw;
+    mano.pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, mano.pitch + dPitch));
+    mano.vYaw = mano.vYaw * 0.5 + (dYaw / dt) * 0.5;
+    mano.vPitch = mano.vPitch * 0.5 + (dPitch / dt) * 0.5;
+    a.x = e.clientX; a.y = e.clientY; a.t = ahora;
+  });
+  const soltar = (e) => {
+    if (!mano.arrastre || (e && e.pointerId !== mano.arrastre.id)) return;
+    mano.arrastre = null; lienzo3d.style.cursor = 'grab';
+  };
+  window.addEventListener('pointerup', soltar);
+  window.addEventListener('pointercancel', soltar);
+  lienzo3d.addEventListener('pointerleave', () => { if (!mano.arrastre) { mano.mira.x = 0; mano.mira.y = 0; } });
+
+  let p = 0, pSuave = 0, visible = true, ultimo = performance.now();
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(contenedor);
   function dibujar() {
+    const ahora = performance.now(), dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora;
     pSuave += (p - pSuave) * 0.1;
-    // todo el recorrido: gira · desde la mitad: se abre en piezas
-    grupo.rotation.y = giro0 + pSuave * vuelta;
-    grupo.rotation.x = Math.sin(pSuave * Math.PI) * 0.12;
+    // inercia al soltar, y el ángulo vertical vuelve despacio a su lugar
+    if (!mano.arrastre) {
+      mano.yaw += mano.vYaw * dt;
+      mano.pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, mano.pitch + mano.vPitch * dt));
+      const f = Math.exp(-dt * 3);
+      mano.vYaw *= f; mano.vPitch *= f;
+      mano.pitch *= Math.exp(-dt * 0.8);
+    }
+    mano.miraSuave.x += (mano.mira.x - mano.miraSuave.x) * (1 - Math.exp(-dt * 5));
+    mano.miraSuave.y += (mano.mira.y - mano.miraSuave.y) * (1 - Math.exp(-dt * 5));
+    // scroll: gira y desde la mitad se abre en piezas · mouse: se suma el giro del usuario
+    grupo.rotation.y = giro0 + pSuave * vuelta + mano.yaw + mano.miraSuave.x * 0.25;
+    grupo.rotation.x = Math.sin(pSuave * Math.PI) * 0.12 + mano.pitch + mano.miraSuave.y * 0.12;
     const t = Math.max(0, (pSuave - 0.45) / 0.55);
     const abre = t * t * (3 - 2 * t) * radio;
     piezas.forEach(({ o, pos, dir }) => { o.position.copy(pos).addScaledVector(dir, abre); });
     renderer.render(escena, cam);
   }
-  if (opts.estatico) { p = pSuave = 0.15; dibujar(); return { progreso() {} }; }
+  if (opts.estatico) {
+    // sin animaciones de scroll: queda quieto, pero igual se puede girar arrastrando (sin inercia)
+    p = pSuave = 0.15; mano.mira = { x: 0, y: 0 };
+    lienzo3d.addEventListener('pointermove', () => { if (mano.arrastre) { mano.vYaw = mano.vPitch = 0; dibujar(); } });
+    dibujar(); return { progreso() {} };
+  }
   renderer.setAnimationLoop(() => { if (visible) dibujar(); });
   return { progreso(v) { p = v; } };
 }
