@@ -75,30 +75,35 @@
     proc.append(esc);
   }
 
-  // la mesa de trabajo: fotos que caen una sobre otra
-  const mesa = el('div', 'mesa');
-  const pin = el('div', 'mesa-pin');
-  const fotos = el('div', 'mesa-fotos');
-  const notas = el('div', 'mesa-notas');
-  notas.append(el('h3', null, 'Del taller'));
-  const ol = el('ol');
-  const giros = [-4, 3, -2, 5, -3, 2];
-  const polas = p.proceso.map((it, i) => {
-    const f = el('figure', 'polaroid'); f.style.margin = '0';
-    f.style.setProperty('--r', giros[i % giros.length] + 'deg');
-    f.append(it.video ? video(it.video, it.nota) : img(it.src, it.nota, { sizes: '(max-width: 800px) 75vw, 32vw' }));
-    f.append(el('figcaption', null, it.nota));
-    fotos.append(f);
-    ol.append(el('li', i === 0 ? 'activa' : '', it.nota));
+  // el rollo fotográfico: el proceso pasa fotograma por fotograma
+  const rollo = el('div', 'rollo');
+  const rpin = el('div', 'rollo-pin');
+  const cab = el('div', 'rollo-cab');
+  const rCont = el('p', 'rollo-contador');
+  cab.append(el('h3', null, 'Del taller'), rCont);
+  const cinta = el('div', 'rollo-cinta');
+  cinta.setAttribute('aria-label', 'Rollo con las fotos y videos del proceso');
+  const pistaR = el('div', 'rollo-pista');
+  const cuadros = p.proceso.map((it, i) => {
+    const f = el('figure', 'fotograma' + (it.video ? ' es-video' : ''));
+    const marco = el('div', 'fotograma-marco');
+    marco.append(it.video ? video(it.video, it.nota, { manual: true }) : img(it.src, it.nota, { sizes: '(max-width: 800px) 70vw, 40vw' }));
+    const num = el('span', 'fotograma-num', `▸ ${fmt(i)}`);
+    num.setAttribute('aria-hidden', 'true');
+    f.append(marco, num, el('figcaption', 'sr-only', it.nota));
+    pistaR.append(f);
     return f;
   });
-  notas.append(ol);
+  cinta.append(pistaR);
+  const pieR = el('div', 'rollo-pie');
+  const rNota = el('p', 'rollo-nota', p.proceso[0].nota);
+  rNota.setAttribute('aria-live', 'polite');
   const dec = el('div', 'decisiones');
   p.decisiones.forEach((d) => dec.append(el('span', null, d)));
-  notas.append(dec);
-  pin.append(fotos, notas);
-  mesa.append(pin);
-  proc.append(mesa);
+  pieR.append(rNota, dec);
+  rpin.append(cab, cinta, pieR);
+  rollo.append(rpin);
+  proc.append(rollo);
   main.append(proc);
 
   /* ---------- 3 · EL OBJETO ---------- */
@@ -184,9 +189,11 @@
   /* ================= MOVIMIENTO ================= */
   if (!animar) {
     // sin movimiento: todo apilado y visible
-    fotos.style.cssText = 'height:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem';
-    polas.forEach((f) => { f.style.cssText = 'position:relative;left:auto;top:auto;transform:none;width:auto'; });
-    pin.style.height = 'auto';
+    // rollo con scroll horizontal nativo, todos los fotogramas a color y con su texto
+    rollo.classList.add('plano');
+    cuadros.forEach((f) => { f.classList.add('activo'); const c = f.querySelector('figcaption'); c.className = 'fotograma-pie'; });
+    rNota.remove();
+    rCont.textContent = `${fmt(cuadros.length - 1)} fotogramas`;
     epin.style.height = 'auto';
     vis.style.cssText = 'height:auto;display:grid;gap:1rem';
     capas.forEach((c) => { c.style.cssText = 'position:relative;opacity:1'; });
@@ -212,26 +219,66 @@
       scrollTrigger: { trigger: '.boceto-escena', start: 'top 60%' } });
   }
 
-  // 2 · fotos del taller que caen sobre la mesa (sección fija)
-  polas.forEach((f, i) => { if (i > 0) gsap.set(f, { yPercent: 140, opacity: 0, rotate: giros[i % giros.length] * 3 }); });
-  const lisP = [...ol.children];
-  const tlm = gsap.timeline({
+  // 2 · el rollo avanza con el scroll (sección fija) y también se puede arrastrar
+  const vids = cuadros.map((f) => f.querySelector('video'));
+  let activo = -1;
+  function marcarFotograma(k) {
+    if (k === activo) return;
+    activo = k;
+    cuadros.forEach((f, j) => f.classList.toggle('activo', j === k));
+    rCont.textContent = `${fmt(k)} / ${fmt(cuadros.length - 1)}`;
+    gsap.fromTo(rNota, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' });
+    rNota.textContent = p.proceso[k].nota;
+    vids.forEach((v, j) => { if (!v) return; if (j === k) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
+  }
+  // el primer fotograma arranca centrado y el último termina centrado
+  let recorrido = 0;
+  function medirRollo() {
+    const ancho = cinta.clientWidth;
+    const f0 = cuadros[0], fN = cuadros[cuadros.length - 1];
+    pistaR.style.paddingLeft = Math.max(0, (ancho - f0.offsetWidth) / 2) + 'px';
+    pistaR.style.paddingRight = Math.max(0, (ancho - fN.offsetWidth) / 2) + 'px';
+    recorrido = Math.max(0, pistaR.scrollWidth - ancho);
+  }
+  medirRollo();
+  function fotogramaCentral() {
+    const x = gsap.getProperty(pistaR, 'x');
+    const centro = cinta.clientWidth / 2 - x;
+    let mejor = 0, dMin = Infinity;
+    cuadros.forEach((f, j) => { const d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - centro); if (d < dMin) { dMin = d; mejor = j; } });
+    return mejor;
+  }
+  const tRollo = gsap.to(pistaR, {
+    x: () => -recorrido, ease: 'none',
     scrollTrigger: {
-      trigger: pin, start: 'top top', end: () => '+=' + (polas.length * window.innerHeight * 0.7),
-      pin: true, scrub: 0.8, anticipatePin: 1,
-      onUpdate: (s) => {
-        const k = Math.min(polas.length - 1, Math.floor(s.progress * polas.length));
-        lisP.forEach((li, j) => li.classList.toggle('activa', j === k));
-      },
+      trigger: rpin, start: 'top top', end: () => '+=' + Math.max(window.innerHeight * 0.8, recorrido * 1.1),
+      pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
+      onRefreshInit: medirRollo,
+      onUpdate: () => marcarFotograma(fotogramaCentral()),
     },
   });
-  polas.forEach((f, i) => {
-    if (i === 0) return;
-    tlm.to(polas.slice(0, i), { scale: '-=0.04', filter: 'brightness(0.92)', duration: 0.6 }, i)
-       .to(f, { yPercent: 0, opacity: 1, rotate: giros[i % giros.length], duration: 1, ease: 'power3.out' }, i);
+  gsap.ticker.add(() => { if (tRollo.scrollTrigger.isActive) marcarFotograma(fotogramaCentral()); });
+  marcarFotograma(0);
+  // arrastrar el rollo (mouse y dedo): mueve la página dentro del tramo fijo
+  let arr = null;
+  cinta.addEventListener('pointerdown', (e) => { if (e.button === 0) arr = { x: e.clientX, y: e.clientY, sc: window.scrollY, horiz: null, id: e.pointerId }; });
+  window.addEventListener('pointermove', (e) => {
+    if (!arr || e.pointerId !== arr.id) return;
+    const dx = e.clientX - arr.x, dy = e.clientY - arr.y;
+    if (arr.horiz === null && Math.hypot(dx, dy) > 6) {
+      arr.horiz = e.pointerType === 'mouse' || Math.abs(dx) > Math.abs(dy);
+      if (arr.horiz) { cinta.classList.add('arrastrando'); try { cinta.setPointerCapture(e.pointerId); } catch (_) {} }
+    }
+    if (!arr.horiz) return;
+    const st = tRollo.scrollTrigger;
+    const k = (st.end - st.start) / Math.max(1, recorrido);
+    const y = Math.max(st.start, Math.min(st.end, arr.sc - dx * k));
+    if (lenis) lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
   });
-  tlm.to({}, { duration: 0.5 });
-  gsap.from(dec.children, { opacity: 0, y: 10, stagger: 0.06, duration: 0.6, scrollTrigger: { trigger: pin, start: 'top 40%' } });
+  const soltarR = () => { if (arr) { cinta.classList.remove('arrastrando'); arr = null; } };
+  window.addEventListener('pointerup', soltarR);
+  window.addEventListener('pointercancel', soltarR);
+  gsap.from(dec.children, { opacity: 0, y: 10, stagger: 0.06, duration: 0.6, scrollTrigger: { trigger: rpin, start: 'top 40%' } });
 
   // 3 · escenario fijo: el objeto se revela / rota mientras pasan las partes
   const pasosEsc = Math.max(capas.length, lis.length, 3);

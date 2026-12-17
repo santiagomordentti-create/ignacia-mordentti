@@ -61,7 +61,8 @@
     return el;
   }
 
-  function video(base, nota) {
+  // opts.manual: no se reproduce solo al verse (lo controla quien lo usa, ej. el rollo)
+  function video(base, nota, opts = {}) {
     const v = document.createElement('video');
     v.src = `/${base}.mp4`;
     v.poster = `/${base}.jpg`;
@@ -70,6 +71,7 @@
     v.preload = 'none';
     v.setAttribute('aria-label', nota || '');
     // solo se reproduce cuando está a la vista
+    if (opts.manual) return v;
     const io = new IntersectionObserver(([en]) => {
       if (reducido) return;
       if (en.isIntersecting) v.play().catch(() => {}); else v.pause();
