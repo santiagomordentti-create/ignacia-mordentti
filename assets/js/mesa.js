@@ -13,7 +13,7 @@
     // zona Sobre mí: la hoja con la foto
     { zona: '.sobre', pieza: 'cinta-tira', x: 44,  y: -2.5, w: 'clamp(110px, 11vw, 160px)', rot: -3, vel: 0, encima: true, movil: '100px' },
     { zona: '.sobre', pieza: 'cafe',       x: 74,  y: 84,   w: 'clamp(120px, 13vw, 190px)', rot: 0,  vel: 0, debajo: true },
-    { zona: '.sobre', pieza: 'escuadra',   x: 90,  y: -6,   w: 'clamp(120px, 14vw, 220px)', rot: 14, vel: -.6 },
+    { zona: '.sobre', pieza: 'escuadra',   x: 94,  y: -9,   w: 'clamp(120px, 14vw, 220px)', rot: 14, vel: -.6 },
     { zona: '.sobre', pieza: 'lapicera',   x: -4,  y: 26,   w: 'clamp(14px, 1.5vw, 22px)',  rot: -14, vel: .5 },
     { zona: '.sobre', pieza: 'goma',       x: -5,  y: 78,   w: 'clamp(80px, 8vw, 120px)',   rot: 68, vel: -.3 },
     { zona: '.sobre', pieza: 'muestras',   x: 96,  y: 70,   w: 'clamp(110px, 11vw, 170px)', rot: 18, vel: .4 },
