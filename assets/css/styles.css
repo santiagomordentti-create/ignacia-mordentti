@@ -420,3 +420,71 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .js .revela-espera { clip-path: none; }
 }
+
+/* ============ La mesa de trabajo (portada) ============
+   Una sola mesa de madera de arriba a abajo; cada sección es una zona de la mesa.
+   Los textos siempre van sobre papel, cartulina o la base de corte, nunca sobre la madera. */
+.mesa { --canto: clamp(12px, 6vw, 112px); --madera: url("../img/mesa/madera.webp"); background: #7d5838 var(--madera) 0 0 / 1600px auto repeat; }
+@media (max-width: 700px) { .mesa { background-size: 1000px auto; } }
+.mesa .topbar, .mesa .topbar.oscuro { color: var(--tinta); background: rgba(251,247,239,.96); box-shadow: 0 1px 0 rgba(47,39,33,.08), 0 6px 18px -10px rgba(20,10,4,.5); }
+.mesa .topbar.oscuro nav a { color: inherit; }
+.mesa .hero-fondo { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+
+/* herramientas */
+.utiles { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.util { position: absolute; width: var(--w); will-change: transform; }
+.util img { width: 100%; height: auto; transform: translate(-50%, 0) rotate(var(--rot)); transform-origin: 50% 50%; filter: drop-shadow(6px 10px 7px rgba(24,13,6,.42)); }
+.util.debajo { z-index: -1; } .util.debajo img, .util-cinta-tira img { filter: none; }
+.util-cinta-tira img { filter: drop-shadow(1px 2px 2px rgba(24,13,6,.18)); }
+.util.es-foto img { filter: none; }
+@media (max-width: 700px) {
+  .util:not(.en-movil) { display: none; }
+  .util { width: var(--wm); }
+}
+
+/* Proyectos: la base de corte */
+.mesa .tira-wrap { background: var(--madera) 0 0 / 1600px auto repeat; padding: 5.5rem 0 calc(var(--s-16) + var(--s-24)); }
+@media (max-width: 700px) { .mesa .tira-wrap { background-size: 1000px auto; } }
+.tapete {
+  position: absolute; inset: 4.25rem var(--canto) var(--s-16); border-radius: 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(243,236,223,.16) 0 1px, transparent 1px 100px),
+    repeating-linear-gradient(0deg, rgba(243,236,223,.16) 0 1px, transparent 1px 100px),
+    repeating-linear-gradient(90deg, rgba(243,236,223,.07) 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(0deg, rgba(243,236,223,.07) 0 1px, transparent 1px 20px),
+    #3E5A4B;
+  background-position: 24px 24px;
+  box-shadow: inset 0 0 0 10px #3E5A4B, inset 0 0 0 11px rgba(243,236,223,.35), 0 26px 40px -24px rgba(20,10,4,.65), 0 2px 4px rgba(20,10,4,.3);
+}
+.mesa .tira-cabecera, .mesa .tira-pie { position: relative; z-index: 1; padding-inline: calc(var(--canto) + var(--s-32)); color: var(--crema); }
+.mesa .tira-pie .actual span, .mesa .tira-pie .contador, .mesa .tira-pie .ayuda { color: var(--arena-osc); }
+.mesa .tira { clip-path: inset(0 calc(var(--canto) + 11px)); }
+.mesa .tira.webgl:focus-within { outline-color: var(--crema); outline-offset: -14px; }
+@media (max-width: 700px) {
+  .mesa .tira-cabecera, .mesa .tira-pie { padding-inline: calc(var(--canto) + var(--s-16)); }
+  .tapete { border-radius: 10px; box-shadow: inset 0 0 0 6px #3E5A4B, inset 0 0 0 7px rgba(243,236,223,.35), 0 20px 30px -20px rgba(20,10,4,.6); }
+  .mesa .tira { clip-path: inset(0 calc(var(--canto) + 7px)); }
+}
+
+/* Sobre mí: una hoja apoyada en la mesa */
+.mesa .sobre {
+  position: relative; margin: var(--s-96) var(--canto);
+  padding: clamp(var(--s-64), 8vw, var(--s-128)) clamp(var(--s-24), 6vw, var(--s-96));
+  background: var(--papel);
+  box-shadow: 0 34px 50px -30px rgba(20,10,4,.7), 0 2px 5px rgba(20,10,4,.25);
+}
+.mesa .sobre > :not(.utiles) { position: relative; z-index: 1; }
+.mesa .lamina-foto { background: #fff; }
+
+/* Contacto: la cartulina negra */
+.mesa .contacto {
+  position: relative; margin: 0 var(--canto) var(--s-96); border-radius: 3px;
+  background: #2A2420;
+  box-shadow: 0 34px 50px -28px rgba(10,5,2,.8), 0 2px 5px rgba(10,5,2,.35);
+}
+.mesa .contacto > :not(.utiles) { position: relative; z-index: 1; }
+@media (max-width: 700px) {
+  .mesa .sobre { margin: var(--s-64) var(--canto); padding: var(--s-64) var(--s-24); }
+  .mesa .contacto { margin-bottom: var(--s-48); padding-inline: var(--s-24); }
+}
+@media (prefers-reduced-motion: reduce) { .util { will-change: auto; } }
