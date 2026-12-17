@@ -96,11 +96,17 @@
   });
   cinta.append(pistaR);
   const pieR = el('div', 'rollo-pie');
+  // debajo del fotograma del centro: una flecha de lápiz que baja hasta su texto
+  const indicador = el('div', 'rollo-indicador');
+  indicador.innerHTML = '<svg class="rollo-flecha" viewBox="0 0 40 58" aria-hidden="true">'
+    + '<path class="tallo" d="M20 4 C17 18 23 30 19 46" />'
+    + '<path class="punta" d="M12 39 L19 49 L27 40" /></svg>';
   const rNota = el('p', 'rollo-nota', p.proceso[0].nota);
   rNota.setAttribute('aria-live', 'polite');
+  indicador.append(rNota);
   const dec = el('div', 'decisiones');
   p.decisiones.forEach((d) => dec.append(el('span', null, d)));
-  pieR.append(rNota, dec);
+  pieR.append(el('span', 'rollo-hueco'), indicador, dec);
   rpin.append(cab, cinta, pieR);
   rollo.append(rpin);
   proc.append(rollo);
@@ -192,7 +198,7 @@
     // rollo con scroll horizontal nativo, todos los fotogramas a color y con su texto
     rollo.classList.add('plano');
     cuadros.forEach((f) => { f.classList.add('activo'); const c = f.querySelector('figcaption'); c.className = 'fotograma-pie'; });
-    rNota.remove();
+    indicador.remove();
     rCont.textContent = `${fmt(cuadros.length - 1)} fotogramas`;
     epin.style.height = 'auto';
     vis.style.cssText = 'height:auto;display:grid;gap:1rem';
@@ -227,8 +233,15 @@
     activo = k;
     cuadros.forEach((f, j) => f.classList.toggle('activo', j === k));
     rCont.textContent = `${fmt(k)} / ${fmt(cuadros.length - 1)}`;
-    gsap.fromTo(rNota, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' });
+    // la flecha se dibuja y el texto se escribe de izquierda a derecha
     rNota.textContent = p.proceso[k].nota;
+    const tallo = indicador.querySelector('.tallo'), punta = indicador.querySelector('.punta');
+    const L = tallo.getTotalLength();
+    gsap.killTweensOf([tallo, punta, rNota]);
+    gsap.timeline()
+      .fromTo(tallo, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.4, ease: 'power2.inOut' })
+      .fromTo(punta, { opacity: 0 }, { opacity: 1, duration: 0.12 }, '-=0.05')
+      .fromTo(rNota, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.out' }, '-=0.1');
     vids.forEach((v, j) => { if (!v) return; if (j === k) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
   }
   // el primer fotograma arranca centrado y el último termina centrado
