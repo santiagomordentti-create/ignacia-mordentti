@@ -98,20 +98,20 @@ p { margin: 0; text-wrap: pretty; }
 /* ============ Hero ============ */
 .hero {
   min-height: 100svh;
-  display: grid; align-content: center;
+  display: grid; align-content: center; justify-items: center; text-align: center;
   padding: var(--s-96) var(--pad) var(--s-48);
   position: relative;
 }
 .hero h1 {
-  font-size: clamp(3.4rem, 15vw, 13rem);
+  font-size: clamp(3.5rem, calc(10vw + 1rem), 9.5rem);
   line-height: .9;
   letter-spacing: -.035em;
 }
-.hero h1 .linea { display: block; overflow: hidden; padding-bottom: .24em; margin-bottom: -.12em; } /* espacio para la panza de la g, sin separar las líneas */
+.hero h1 .linea { display: block; overflow: hidden; padding: 0 .12em .24em; margin-bottom: -.12em; } /* espacio para la panza de la g, sin separar las líneas */
 .hero h1 .linea > span { display: inline-block; }
 .hero h1 em { font-style: italic; color: var(--madera); }
-.hero .trazo { width: min(70vw, 760px); height: auto; margin-top: var(--s-8); color: var(--terracota); overflow: visible; }
-.hero .rol { margin-top: var(--s-24); font-size: clamp(var(--t-18), 2vw, var(--t-24)); }
+.hero .trazo { width: min(72vw, 620px); height: auto; margin-top: var(--s-8); color: var(--terracota); overflow: visible; }
+.hero .rol { margin-top: var(--s-16); font-size: clamp(var(--t-16), 1.6vw, var(--t-20)); letter-spacing: .02em; color: var(--tinta-suave); }
 
 /* ============ Proyectos: tira curva ============ */
 .proyectos { position: relative; }
