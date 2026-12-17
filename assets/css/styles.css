@@ -436,7 +436,7 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 .util img { width: 100%; height: auto; transform: translate(-50%, 0) rotate(var(--rot)); transform-origin: 50% 50%; filter: drop-shadow(6px 10px 7px rgba(24,13,6,.42)); }
 .util.debajo { z-index: -1; } .util.debajo img, .util-cinta-tira img { filter: none; }
 .util-cinta-tira img { filter: drop-shadow(1px 2px 2px rgba(24,13,6,.18)); }
-.util.es-foto img { filter: none; }
+
 @media (max-width: 700px) {
   .util:not(.en-movil) { display: none; }
   .util { width: var(--wm); }
