@@ -435,7 +435,7 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
    (con la luz de la ventana) y entre tramos sigue la hoja lisa. Los bordes de la hoja
    están siempre en el mismo lugar, así los tramos empalman. */
 .mesa {
-  --esc: 100%; --alto: calc(100vw * 4 / 3); --borde: 10.2vw; --canto: calc(var(--borde) + clamp(16px, 4vw, 64px));
+  --esc: 112%; --alto: calc(112vw * 4 / 3); --borde: 5.4vw;   /* la foto un poco ampliada: menos madera a los costados */ --canto: calc(var(--borde) + clamp(16px, 4vw, 64px));
   --liso: url("../img/mesa/tramos/liso-1296.webp");
   background: #6b4527 var(--liso) center top / var(--esc) auto repeat-y;
 }
@@ -453,7 +453,7 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 .tramo-03 { --img: url("../img/mesa/tramos/03-sobre-mi-1296.webp"); }
 .tramo-04 { --img: url("../img/mesa/tramos/04-contacto-1296.webp"); inset: auto 0 0; background-position: center bottom; --fa: 24%; --fb: 0%; }
 @media (max-width: 700px) {
-  .mesa { --esc: 112%; --alto: calc(112vw * 4 / 3); --borde: 5.4vw; --canto: calc(var(--borde) + 16px); --liso: url("../img/mesa/tramos/liso-720.webp"); }
+  .mesa { --esc: 116%; --alto: calc(116vw * 4 / 3); --borde: 3.8vw; --canto: calc(var(--borde) + 16px); --liso: url("../img/mesa/tramos/liso-720.webp"); }
   .tramo-01 { --img: url("../img/mesa/tramos/01-inicio-720.webp"); }
   .tramo-02 { --img: url("../img/mesa/tramos/02-proyectos-720.webp"); }
   .tramo-03 { --img: url("../img/mesa/tramos/03-sobre-mi-720.webp"); }
@@ -494,7 +494,7 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 .mesa .lamina-foto { background: #fff; }
 
 /* Contacto: sobre la hoja, que termina abajo */
-.mesa .contacto { background: none; color: var(--tinta); padding: var(--s-128) var(--canto) calc(23vw + var(--s-64)); }
+.mesa .contacto { background: none; color: var(--tinta); padding: var(--s-128) var(--canto) calc(25vw + var(--s-64)); }
 .mesa .contacto :focus-visible { outline-color: var(--tinta); }
 .mesa .links-contacto a { border-bottom-color: rgba(47,39,33,.18); }
 .mesa .contacto-intro, .mesa .links-contacto a span, .mesa form.mensaje label, .mesa form.mensaje .nota, .mesa .pie { color: var(--tinta-suave); }
@@ -502,4 +502,4 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 .mesa form.mensaje input, .mesa form.mensaje textarea { color: var(--tinta); border-bottom-color: rgba(47,39,33,.4); }
 .mesa form.mensaje input:hover, .mesa form.mensaje textarea:hover { border-bottom-color: rgba(47,39,33,.7); }
 .mesa form.mensaje .error { color: var(--terracota-texto); }
-@media (max-width: 700px) { .mesa .contacto { padding-bottom: calc(26vw + var(--s-48)); } }
+@media (max-width: 700px) { .mesa .contacto { padding-bottom: calc(27vw + var(--s-48)); } }
