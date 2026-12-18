@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Cada producto es un objeto de la lista 'productos'. Para sumar uno nuevo: copiá un bloque, cambiá los textos y poné las imágenes en /products/<slug>/final, /proceso y /bocetos (en .webp, con versión -sm.webp de 800px). 'modelo' es opcional: ruta a un .glb. Lo que esté entre [CORCHETES] es un dato que falta completar.",
+  "_ayuda": "Cada producto es un objeto de la lista 'productos'. Para sumar uno nuevo: copiá un bloque, cambiá los textos y poné las imágenes en /products/<slug>/final, /proceso y /bocetos (en .webp, con versión -sm.webp de 800px). 'modelo' es opcional: ruta a un .glb. 'medio' es lo que va debajo del texto al principio: una foto ({\"src\": ruta}) o un video ({\"video\": ruta}). Lo que esté entre [CORCHETES] es un dato que falta completar.",
   "productos": [
     {
       "slug": "haze",
@@ -13,6 +13,7 @@
       "paraQuien": "Diseñado para las mesas de Café Martínez: ordena, comunica y representa la esencia de la marca. Servilletas, sobres, publicidad y más, ordenado y siempre a mano.",
       "portada": "products/haze/final/final-04",
       "cabecera": "products/haze/final/final-04",
+      "medio": { "src": "products/haze/bocetos/boceto-01", "nota": "Prototipo de Haze" },
       "bocetos": [
         {
           "src": "products/haze/bocetos/boceto-01",
@@ -130,7 +131,8 @@
       "uso": "Bruma es un perchero inspirado en la caída del agua de una cascada. Su diseño se genera a partir de formas y líneas fluidas, con materiales específicos que logran comunicar las transparencias, caídas y formas orgánicas del concepto.",
       "paraQuien": "Para el dormitorio, de uso individual.",
       "portada": "products/bruma/final/final-02",
-      "cabecera": "products/bruma/final/final-01",
+      "cabecera": "products/bruma/final/final-03",
+      "medio": { "src": "products/bruma/final/final-01", "nota": "El perchero en el dormitorio" },
       "bocetos": [
         {
           "src": "products/bruma/bocetos/boceto-01",
@@ -205,7 +207,8 @@
       "uso": "Mesa auxiliar pensada para acompañar tus momentos de lectura y café. Está fabricada en madera maciza y cuenta con una forma que facilita guardar tus libros de manera cómoda y estética.",
       "paraQuien": "Su diseño compacto y artesanal la hace práctica y armoniosa para cualquier espacio de estar.",
       "portada": "products/tizana/final/final-05",
-      "cabecera": "products/tizana/final/final-01",
+      "cabecera": "products/tizana/final/final-05",
+      "medio": { "src": "products/tizana/final/final-01", "nota": "La mesa de frente" },
       "bocetos": [
         {
           "src": "products/tizana/bocetos/explotada-01",
@@ -281,6 +284,7 @@
       "paraQuien": "Una cafetera de prensa francesa de 350 ml para el ritual del café en casa.",
       "portada": "products/domus/final/final-02",
       "cabecera": "products/domus/final/final-02",
+      "medio": { "video": "products/domus/final/giro", "nota": "Render del objeto" },
       "bocetos": [
         {
           "src": "products/domus/bocetos/boceto-01",
@@ -362,7 +366,8 @@
       "uso": "Set completo de tereré diseñado para llevar a cualquier lugar. Termo, pico y vaso integrados en un solo objeto compacto, liviano y fácil de usar.",
       "paraQuien": "Para tomar tereré fuera de casa, pensado para la marca Taragüí.",
       "portada": "products/set-de-terere/final/final-01",
-      "cabecera": "products/set-de-terere/final/final-02",
+      "cabecera": "products/set-de-terere/final/final-01",
+      "medio": { "src": "products/set-de-terere/final/final-02", "nota": "Tereré en el parque" },
       "bocetos": [
         {
           "src": "products/set-de-terere/bocetos/secuencia-de-uso-01",
@@ -430,7 +435,8 @@
       "uso": "La robustez del vidrio y el corcho, con el detalle de la correa de cuero, vincula el objeto a la tradición de la talabartería local. Su forma y el apoyo transforman el acto de verter en un gesto táctil y cercano, que remite al trabajo artesanal y al paisaje del territorio.",
       "paraQuien": "El concepto se construye desde una mirada local: el reconocimiento del territorio argentino, que genera cercanía, pertenencia y conexión cultural.",
       "portada": "products/aceite-havanna/final/final-02",
-      "cabecera": "products/aceite-havanna/final/final-04",
+      "cabecera": "products/aceite-havanna/final/final-02",
+      "medio": { "src": "products/aceite-havanna/final/final-04", "nota": "El aceite, sirviendo" },
       "bocetos": [],
       "proceso": [
         {
@@ -496,7 +502,8 @@
       "uso": "Para el momento en que el cliente quiere llevarse el resto de su comida. Una forma rectangular compacta, pensada para contener la comida, con los palitos chinos integrados en los laterales y una manija troquelada en la tapa para transportarla.",
       "paraQuien": "Para BAO kitchen, un restaurante de comida china.",
       "portada": "products/doggy-bag/final/final-02",
-      "cabecera": "products/doggy-bag/final/final-01",
+      "cabecera": "products/doggy-bag/final/final-02",
+      "medio": { "src": "products/doggy-bag/final/final-01", "nota": "La caja con la comida" },
       "bocetos": [
         {
           "src": "products/doggy-bag/bocetos/desarrollo-plano-01",

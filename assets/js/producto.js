@@ -35,12 +35,13 @@
     .filter(Boolean)
     .forEach((m) => meta.append(el('span', null, m)));
   iz.append(meta);
-  // el video del producto va debajo del texto, en la misma columna
-  if (p.video) {
-    intro.classList.add('con-video');
-    const fv = el('figure', 'p-video');
-    fv.append(video(p.video.src, p.video.nota));
-    iz.append(fv);
+  // debajo del texto, en la misma columna: una foto o un video del producto ("medio")
+  const medio = p.medio;
+  if (medio) {
+    intro.classList.add('con-medio');
+    const fm = el('figure', 'p-medio');
+    fm.append(medio.video ? video(medio.video, medio.nota) : img(medio.src, medio.nota || p.nombre, { eager: true, sizes: '(max-width: 800px) 100vw, 50vw' }));
+    iz.append(fm);
   }
   const fig = el('figure', 'imagen'); fig.style.margin = '0';
   fig.append(img(p.cabecera, `${p.nombre}: ${p.bajada}`, { eager: true, sizes: '(max-width: 800px) 100vw, 45vw' }));
@@ -162,6 +163,7 @@
   const gal = el('div', 'galeria-final');
   const enGaleria = p.final.slice();
   enGaleria.forEach((s, i) => { const f = el('figure'); f.append(img(s, `${p.nombre}, foto ${i + 1}`, { sizes: '(max-width: 700px) 100vw, 60vw' })); gal.append(f); });
+  if (p.video && !(medio && medio.video === p.video.src)) { const f = el('figure'); f.append(video(p.video.src, p.video.nota)); gal.append(f); }
   obj.append(gal);
   main.append(obj);
 
