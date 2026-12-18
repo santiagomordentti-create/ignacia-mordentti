@@ -431,8 +431,8 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 }
 
 /* ============ La mesa de trabajo (portada) ============
-   Una sola hoja larga sobre la mesa, armada con fotos: cada sección tiene su tramo
-   (con sus herramientas) y entre tramos sigue la hoja lisa. Los bordes de la hoja
+   Una sola hoja larga sobre la mesa, sin objetos: arriba empieza la hoja, abajo termina,
+   y en el medio sigue la hoja lisa. Los bordes de la hoja
    están siempre en el mismo lugar, así los tramos empalman. */
 .mesa {
   --esc: 100%; --alto: calc(100vw * 4 / 3); --borde: 10.2vw; --canto: calc(var(--borde) + clamp(16px, 4vw, 64px));
@@ -448,15 +448,11 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
   -webkit-mask-image: linear-gradient(transparent, #000 var(--fa, 16%), #000 calc(100% - var(--fb, 16%)), transparent);
           mask-image: linear-gradient(transparent, #000 var(--fa, 16%), #000 calc(100% - var(--fb, 16%)), transparent);
 }
-.tramo-01 { --img: url("../img/mesa/tramos/01-inicio-1296.webp"); --fa: 0%; --fb: 28%; }
-.tramo-02 { --img: url("../img/mesa/tramos/02-proyectos-1296.webp"); }
-.tramo-03 { --img: url("../img/mesa/tramos/03-sobre-mi-1296.webp"); }
+.tramo-01 { --img: url("../img/mesa/tramos/01-inicio-1296.webp"); --fa: 0%; --fb: 8%; }
 .tramo-04 { --img: url("../img/mesa/tramos/04-contacto-1296.webp"); inset: auto 0 0; background-position: center bottom; --fa: 24%; --fb: 0%; }
 @media (max-width: 700px) {
   .mesa { --esc: 112%; --alto: calc(112vw * 4 / 3); --borde: 5.4vw; --canto: calc(var(--borde) + 16px); --liso: url("../img/mesa/tramos/liso-720.webp"); }
   .tramo-01 { --img: url("../img/mesa/tramos/01-inicio-720.webp"); }
-  .tramo-02 { --img: url("../img/mesa/tramos/02-proyectos-720.webp"); }
-  .tramo-03 { --img: url("../img/mesa/tramos/03-sobre-mi-720.webp"); }
   .tramo-04 { --img: url("../img/mesa/tramos/04-contacto-720.webp"); }
 }
 .mesa .hero, .mesa .sobre, .mesa .contacto { position: relative; }
@@ -465,11 +461,6 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 .mesa .contacto > :not(.tramo):not(.utiles) { position: relative; z-index: 1; }
 .mesa .hero { overflow: visible; isolation: auto; padding-inline: var(--canto); }
 
-/* bocetos reales de Ignacia, como dibujados en la hoja */
-.utiles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-.util { position: absolute; width: var(--w); }
-.util img { width: 100%; height: auto; transform: translate(-50%, 0) rotate(var(--rot)); mix-blend-mode: multiply; }
-@media (max-width: 700px) { .util:not(.en-movil) { display: none; } .util { width: var(--wm); } }
 
 /* Proyectos: la base de corte apoyada sobre la hoja */
 .mesa .tira-wrap { background: #6b4527 var(--liso) center 0 / var(--esc) auto repeat-y; padding: 5.5rem 0 calc(var(--s-16) + var(--s-24)); }
@@ -499,7 +490,7 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 .mesa .lamina-foto { background: #fff; }
 
 /* Contacto: sobre la hoja, que termina abajo */
-.mesa .contacto { background: none; color: var(--tinta); padding: var(--s-128) var(--canto) calc(36vw + var(--s-32)); }
+.mesa .contacto { background: none; color: var(--tinta); padding: var(--s-128) var(--canto) calc(23vw + var(--s-64)); }
 .mesa .contacto :focus-visible { outline-color: var(--tinta); }
 .mesa .links-contacto a { border-bottom-color: rgba(47,39,33,.18); }
 .mesa .contacto-intro, .mesa .links-contacto a span, .mesa form.mensaje label, .mesa form.mensaje .nota, .mesa .pie { color: var(--tinta-suave); }
@@ -507,4 +498,4 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 .mesa form.mensaje input, .mesa form.mensaje textarea { color: var(--tinta); border-bottom-color: rgba(47,39,33,.4); }
 .mesa form.mensaje input:hover, .mesa form.mensaje textarea:hover { border-bottom-color: rgba(47,39,33,.7); }
 .mesa form.mensaje .error { color: var(--terracota-texto); }
-@media (max-width: 700px) { .mesa .contacto { padding-bottom: calc(44vw + var(--s-24)); } }
+@media (max-width: 700px) { .mesa .contacto { padding-bottom: calc(26vw + var(--s-48)); } }
