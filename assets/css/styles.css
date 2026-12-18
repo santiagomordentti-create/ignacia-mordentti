@@ -431,8 +431,8 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 }
 
 /* ============ La mesa de trabajo (portada) ============
-   Una sola hoja larga sobre la mesa, sin objetos: arriba empieza la hoja, abajo termina,
-   y en el medio sigue la hoja lisa. Los bordes de la hoja
+   Una sola hoja larga sobre la mesa, sin objetos, armada con fotos: cada sección tiene su tramo
+   (con la luz de la ventana) y entre tramos sigue la hoja lisa. Los bordes de la hoja
    están siempre en el mismo lugar, así los tramos empalman. */
 .mesa {
   --esc: 100%; --alto: calc(100vw * 4 / 3); --borde: 10.2vw; --canto: calc(var(--borde) + clamp(16px, 4vw, 64px));
@@ -448,11 +448,15 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
   -webkit-mask-image: linear-gradient(transparent, #000 var(--fa, 16%), #000 calc(100% - var(--fb, 16%)), transparent);
           mask-image: linear-gradient(transparent, #000 var(--fa, 16%), #000 calc(100% - var(--fb, 16%)), transparent);
 }
-.tramo-01 { --img: url("../img/mesa/tramos/01-inicio-1296.webp"); --fa: 0%; --fb: 8%; }
+.tramo-01 { --img: url("../img/mesa/tramos/01-inicio-1296.webp"); --fa: 0%; --fb: 28%; }
+.tramo-02 { --img: url("../img/mesa/tramos/02-proyectos-1296.webp"); }
+.tramo-03 { --img: url("../img/mesa/tramos/03-sobre-mi-1296.webp"); }
 .tramo-04 { --img: url("../img/mesa/tramos/04-contacto-1296.webp"); inset: auto 0 0; background-position: center bottom; --fa: 24%; --fb: 0%; }
 @media (max-width: 700px) {
   .mesa { --esc: 112%; --alto: calc(112vw * 4 / 3); --borde: 5.4vw; --canto: calc(var(--borde) + 16px); --liso: url("../img/mesa/tramos/liso-720.webp"); }
   .tramo-01 { --img: url("../img/mesa/tramos/01-inicio-720.webp"); }
+  .tramo-02 { --img: url("../img/mesa/tramos/02-proyectos-720.webp"); }
+  .tramo-03 { --img: url("../img/mesa/tramos/03-sobre-mi-720.webp"); }
   .tramo-04 { --img: url("../img/mesa/tramos/04-contacto-720.webp"); }
 }
 .mesa .hero, .mesa .sobre, .mesa .contacto { position: relative; }
