@@ -448,13 +448,13 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
   -webkit-mask-image: linear-gradient(transparent, #000 var(--fa, 16%), #000 calc(100% - var(--fb, 16%)), transparent);
           mask-image: linear-gradient(transparent, #000 var(--fa, 16%), #000 calc(100% - var(--fb, 16%)), transparent);
 }
-.tramo-01 { --img: url("../img/mesa/tramos/01-inicio-1296.webp"); --fa: 0%; --fb: 28%; }
+.tramo-01 { --img: url("../img/mesa/tramos/01-inicio-1296.webp"); --fa: 0%; --fb: 28%; background-position: center -9vw; }   /* la hoja empieza más arriba: más aire sobre el nombre */
 .tramo-02 { --img: url("../img/mesa/tramos/02-proyectos-1296.webp"); }
 .tramo-03 { --img: url("../img/mesa/tramos/03-sobre-mi-1296.webp"); }
 .tramo-04 { --img: url("../img/mesa/tramos/04-contacto-1296.webp"); inset: auto 0 0; background-position: center bottom; --fa: 24%; --fb: 0%; }
 @media (max-width: 700px) {
   .mesa { --esc: 116%; --alto: calc(116vw * 4 / 3); --borde: 3.8vw; --canto: calc(var(--borde) + 16px); --liso: url("../img/mesa/tramos/liso-720.webp"); }
-  .tramo-01 { --img: url("../img/mesa/tramos/01-inicio-720.webp"); }
+  .tramo-01 { --img: url("../img/mesa/tramos/01-inicio-720.webp"); background-position: center top; }
   .tramo-02 { --img: url("../img/mesa/tramos/02-proyectos-720.webp"); }
   .tramo-03 { --img: url("../img/mesa/tramos/03-sobre-mi-720.webp"); }
   .tramo-04 { --img: url("../img/mesa/tramos/04-contacto-720.webp"); }
@@ -463,7 +463,8 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 .mesa .hero > :not(.tramo):not(.utiles),
 .mesa .sobre > :not(.tramo):not(.utiles),
 .mesa .contacto > :not(.tramo):not(.utiles) { position: relative; z-index: 1; }
-.mesa .hero { overflow: visible; isolation: auto; padding-inline: var(--canto); }
+.mesa .hero { overflow: visible; isolation: auto; padding-inline: var(--canto); padding-top: calc(var(--s-128) + var(--s-16)); }
+@media (max-width: 700px) { .mesa .hero { padding-top: var(--s-96); } }
 
 
 /* Proyectos: la base de corte apoyada sobre la hoja */
