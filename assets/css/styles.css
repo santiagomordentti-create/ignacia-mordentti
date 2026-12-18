@@ -120,7 +120,7 @@ p { margin: 0; text-wrap: pretty; }
 .hero h1 .linea > span { display: inline-block; }
 .hero h1 em { font-style: italic; color: var(--madera); }
 .hero .trazo { width: min(72vw, 620px); height: auto; margin-top: var(--s-8); color: var(--terracota); overflow: visible; }
-.hero .rol { margin-top: var(--s-16); font-size: clamp(var(--t-16), 1.6vw, var(--t-20)); letter-spacing: .02em; color: var(--tinta-suave); }
+.hero .rol { margin-top: var(--s-24); font-size: clamp(var(--t-16), 1.6vw, var(--t-20)); letter-spacing: .02em; color: var(--tinta-suave); }
 
 /* ============ Proyectos: tira curva ============ */
 .proyectos { position: relative; }
@@ -471,20 +471,20 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 .tapete {
   position: absolute; inset: 4.25rem calc(var(--borde) + clamp(12px, 5vw, 96px)) var(--s-16); border-radius: 14px;
   background:
-    repeating-linear-gradient(90deg, rgba(243,236,223,.16) 0 1px, transparent 1px 100px),
-    repeating-linear-gradient(0deg, rgba(243,236,223,.16) 0 1px, transparent 1px 100px),
-    repeating-linear-gradient(90deg, rgba(243,236,223,.07) 0 1px, transparent 1px 20px),
-    repeating-linear-gradient(0deg, rgba(243,236,223,.07) 0 1px, transparent 1px 20px),
-    #3E5A4B;
+    repeating-linear-gradient(90deg, rgba(255,255,255,.9) 0 1px, transparent 1px 100px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.9) 0 1px, transparent 1px 100px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.45) 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.45) 0 1px, transparent 1px 20px),
+    #D9D8D3;
   background-position: 24px 24px;
-  box-shadow: inset 0 0 0 10px #3E5A4B, inset 0 0 0 11px rgba(243,236,223,.35), 0 22px 34px -22px rgba(20,10,4,.6), 0 2px 4px rgba(20,10,4,.25);
+  box-shadow: inset 0 0 0 10px #D9D8D3, inset 0 0 0 11px rgba(255,255,255,.9), 0 22px 34px -22px rgba(20,10,4,.45), 0 2px 4px rgba(20,10,4,.2);
 }
-.mesa .tira-cabecera, .mesa .tira-pie { position: relative; z-index: 1; padding-inline: calc(var(--borde) + clamp(12px, 5vw, 96px) + var(--s-32)); color: var(--crema); }
-.mesa .tira-pie .actual span, .mesa .tira-pie .contador, .mesa .tira-pie .ayuda { color: var(--arena-osc); }
+.mesa .tira-cabecera, .mesa .tira-pie { position: relative; z-index: 1; padding-inline: calc(var(--borde) + clamp(12px, 5vw, 96px) + var(--s-32)); color: var(--tinta); }
+.mesa .tira-pie .actual span, .mesa .tira-pie .contador, .mesa .tira-pie .ayuda { color: var(--tinta-suave); }
 .mesa .tira { clip-path: inset(0 calc(var(--borde) + clamp(12px, 5vw, 96px) + 11px)); }
-.mesa .tira.webgl:focus-within { outline-color: var(--crema); outline-offset: -14px; }
+.mesa .tira.webgl:focus-within { outline-color: var(--tinta); outline-offset: -14px; }
 @media (max-width: 700px) {
-  .tapete { inset: 4.25rem calc(var(--borde) + 6px) var(--s-16); border-radius: 10px; box-shadow: inset 0 0 0 6px #3E5A4B, inset 0 0 0 7px rgba(243,236,223,.35), 0 20px 30px -20px rgba(20,10,4,.6); }
+  .tapete { inset: 4.25rem calc(var(--borde) + 6px) var(--s-16); border-radius: 10px; box-shadow: inset 0 0 0 6px #D9D8D3, inset 0 0 0 7px rgba(255,255,255,.9), 0 20px 30px -20px rgba(20,10,4,.45); }
   .mesa .tira-cabecera, .mesa .tira-pie { padding-inline: calc(var(--borde) + 6px + var(--s-24)); }
   .mesa .tira { clip-path: inset(0 calc(var(--borde) + 13px)); }
 }
