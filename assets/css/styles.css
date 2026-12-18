@@ -220,7 +220,8 @@ p { margin: 0; text-wrap: pretty; }
 .contacto h2 em { color: var(--terracota); }
 .contacto .trazo { color: var(--terracota); width: min(60vw, 520px); height: auto; overflow: visible; }
 .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(var(--s-32), 6vw, var(--s-96)); margin-top: var(--s-48); }
-.links-contacto { list-style: none; padding: 0; margin: 0; }
+.contacto-intro { max-width: 28rem; color: var(--arena); }
+.links-contacto { list-style: none; padding: 0; margin: var(--s-32) 0 0; }
 .links-contacto a {
   display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-16);
   padding: var(--s-16) 0; border-bottom: 1px solid rgba(243,236,223,.2);
@@ -422,44 +423,50 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
 }
 
 /* ============ La mesa de trabajo (portada) ============
-   Una sola hoja larga apoyada sobre la mesa de madera: la madera asoma por los bordes,
-   la luz de la ventana cae sobre la hoja y encima están las herramientas y los bocetos. */
-.mesa { --canto: clamp(14px, 6vw, 112px); --hoja: #ECE4D4; --madera: url("../img/mesa/madera.webp"); background: #7d5838 var(--madera) 0 0 / 1600px auto repeat; }
-@media (max-width: 700px) { .mesa { background-size: 1000px auto; } }
-.mesa main {
-  position: relative; margin: 3.75rem var(--canto) clamp(var(--s-48), 6vw, var(--s-96));
-  background: var(--hoja);
-  box-shadow: 0 2px 3px rgba(24,13,6,.3), 0 30px 60px -30px rgba(24,13,6,.75);
+   Una sola hoja larga sobre la mesa, armada con fotos: cada sección tiene su tramo
+   (con sus herramientas) y entre tramos sigue la hoja lisa. Los bordes de la hoja
+   están siempre en el mismo lugar, así los tramos empalman. */
+.mesa {
+  --esc: 100%; --alto: calc(100vw * 4 / 3); --borde: 10.2vw; --canto: calc(var(--borde) + clamp(16px, 4vw, 64px));
+  --liso: url("../img/mesa/tramos/liso-1296.webp");
+  background: #6b4527 var(--liso) center top / var(--esc) auto repeat-y;
 }
 .mesa .topbar, .mesa .topbar.oscuro { color: var(--tinta); background: rgba(251,247,239,.96); box-shadow: 0 1px 0 rgba(47,39,33,.08), 0 6px 18px -10px rgba(20,10,4,.5); }
 .mesa .topbar.oscuro nav a { color: inherit; }
 
-/* la luz de la ventana sobre la hoja */
-.mesa .hero { isolation: auto; min-height: calc(100svh - 3.75rem); }
-.mesa .hero { overflow: visible; }
-.mesa .hero-fondo { inset: 0; z-index: 0; overflow: hidden; }
-.mesa .hero-fondo::after { content: none; }
-.mesa .hero > :not(.hero-fondo):not(.utiles) { position: relative; z-index: 1; }
-.luz { position: absolute; pointer-events: none; z-index: 4; }
-.luz img { width: 100%; height: auto; }
-
-/* herramientas y bocetos */
-.utiles { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
-.util { position: absolute; width: var(--w); will-change: transform; }
-.util img { width: 100%; height: auto; transform: translate(-50%, 0) rotate(var(--rot)); transform-origin: 50% 50%; filter: drop-shadow(6px 10px 7px rgba(24,13,6,.42)); }
-.util.debajo { z-index: -1; } .util.debajo img { filter: none; }
-.util-cinta-tira img { filter: drop-shadow(1px 2px 2px rgba(24,13,6,.18)); }
-.util.dibujo { z-index: 0; will-change: auto; }
-.util.dibujo img { filter: none; }
-@media (max-width: 700px) {
-  .util:not(.en-movil) { display: none; }
-  .util { width: var(--wm); }
+.tramo {
+  position: absolute; inset: 0 0 auto; height: min(100%, var(--alto)); z-index: 0; pointer-events: none;
+  background: var(--img) center top / var(--esc) auto no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--fa, 16%), #000 calc(100% - var(--fb, 16%)), transparent);
+          mask-image: linear-gradient(transparent, #000 var(--fa, 16%), #000 calc(100% - var(--fb, 16%)), transparent);
 }
+.tramo-01 { --img: url("../img/mesa/tramos/01-inicio-1296.webp"); --fa: 0%; --fb: 28%; }
+.tramo-02 { --img: url("../img/mesa/tramos/02-proyectos-1296.webp"); }
+.tramo-03 { --img: url("../img/mesa/tramos/03-sobre-mi-1296.webp"); }
+.tramo-04 { --img: url("../img/mesa/tramos/04-contacto-1296.webp"); inset: auto 0 0; background-position: center bottom; --fa: 24%; --fb: 0%; }
+@media (max-width: 700px) {
+  .mesa { --esc: 112%; --alto: calc(112vw * 4 / 3); --borde: 5.4vw; --canto: calc(var(--borde) + 16px); --liso: url("../img/mesa/tramos/liso-720.webp"); }
+  .tramo-01 { --img: url("../img/mesa/tramos/01-inicio-720.webp"); }
+  .tramo-02 { --img: url("../img/mesa/tramos/02-proyectos-720.webp"); }
+  .tramo-03 { --img: url("../img/mesa/tramos/03-sobre-mi-720.webp"); }
+  .tramo-04 { --img: url("../img/mesa/tramos/04-contacto-720.webp"); }
+}
+.mesa .hero, .mesa .sobre, .mesa .contacto { position: relative; }
+.mesa .hero > :not(.tramo):not(.utiles),
+.mesa .sobre > :not(.tramo):not(.utiles),
+.mesa .contacto > :not(.tramo):not(.utiles) { position: relative; z-index: 1; }
+.mesa .hero { overflow: visible; isolation: auto; padding-inline: var(--canto); }
+
+/* bocetos reales de Ignacia, como dibujados en la hoja */
+.utiles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.util { position: absolute; width: var(--w); }
+.util img { width: 100%; height: auto; transform: translate(-50%, 0) rotate(var(--rot)); mix-blend-mode: multiply; }
+@media (max-width: 700px) { .util:not(.en-movil) { display: none; } .util { width: var(--wm); } }
 
 /* Proyectos: la base de corte apoyada sobre la hoja */
-.mesa .tira-wrap { padding: 5rem 0 calc(var(--s-16) + var(--s-24)); }
+.mesa .tira-wrap { background: #6b4527 var(--liso) center 0 / var(--esc) auto repeat-y; padding: 5.5rem 0 calc(var(--s-16) + var(--s-24)); }
 .tapete {
-  position: absolute; inset: 3.75rem var(--s-32) var(--s-16); border-radius: 14px;
+  position: absolute; inset: 4.25rem calc(var(--borde) + clamp(12px, 5vw, 96px)) var(--s-16); border-radius: 14px;
   background:
     repeating-linear-gradient(90deg, rgba(243,236,223,.16) 0 1px, transparent 1px 100px),
     repeating-linear-gradient(0deg, rgba(243,236,223,.16) 0 1px, transparent 1px 100px),
@@ -469,29 +476,27 @@ form.mensaje .nota { font-size: var(--t-14); color: var(--arena-osc); }
   background-position: 24px 24px;
   box-shadow: inset 0 0 0 10px #3E5A4B, inset 0 0 0 11px rgba(243,236,223,.35), 0 22px 34px -22px rgba(20,10,4,.6), 0 2px 4px rgba(20,10,4,.25);
 }
-.mesa .tira-cabecera, .mesa .tira-pie { position: relative; z-index: 1; padding-inline: calc(var(--s-32) + var(--s-32)); color: var(--crema); }
+.mesa .tira-cabecera, .mesa .tira-pie { position: relative; z-index: 1; padding-inline: calc(var(--borde) + clamp(12px, 5vw, 96px) + var(--s-32)); color: var(--crema); }
 .mesa .tira-pie .actual span, .mesa .tira-pie .contador, .mesa .tira-pie .ayuda { color: var(--arena-osc); }
-.mesa .tira { clip-path: inset(0 calc(var(--s-32) + 11px)); }
+.mesa .tira { clip-path: inset(0 calc(var(--borde) + clamp(12px, 5vw, 96px) + 11px)); }
 .mesa .tira.webgl:focus-within { outline-color: var(--crema); outline-offset: -14px; }
 @media (max-width: 700px) {
-  .tapete { inset: 3.75rem var(--s-8) var(--s-16); border-radius: 10px; box-shadow: inset 0 0 0 6px #3E5A4B, inset 0 0 0 7px rgba(243,236,223,.35), 0 20px 30px -20px rgba(20,10,4,.6); }
-  .mesa .tira-cabecera, .mesa .tira-pie { padding-inline: var(--s-32); }
-  .mesa .tira { clip-path: inset(0 calc(var(--s-8) + 7px)); }
+  .tapete { inset: 4.25rem calc(var(--borde) + 6px) var(--s-16); border-radius: 10px; box-shadow: inset 0 0 0 6px #3E5A4B, inset 0 0 0 7px rgba(243,236,223,.35), 0 20px 30px -20px rgba(20,10,4,.6); }
+  .mesa .tira-cabecera, .mesa .tira-pie { padding-inline: calc(var(--borde) + 6px + var(--s-24)); }
+  .mesa .tira { clip-path: inset(0 calc(var(--borde) + 13px)); }
 }
 
 /* Sobre mí: directo sobre la hoja */
-.mesa .sobre { position: relative; background: none; }
-.mesa .sobre > :not(.utiles):not(.luz) { position: relative; z-index: 1; }
+.mesa .sobre { background: none; padding-inline: var(--canto); }
 .mesa .lamina-foto { background: #fff; }
 
-/* Contacto: la cartulina negra apoyada sobre la hoja */
-.mesa .contacto {
-  position: relative; margin: var(--s-32) var(--s-32) var(--s-48); border-radius: 3px;
-  background: #2A2420;
-  box-shadow: 0 28px 44px -26px rgba(10,5,2,.75), 0 2px 5px rgba(10,5,2,.3);
-}
-.mesa .contacto > :not(.utiles):not(.luz) { position: relative; z-index: 1; }
-@media (max-width: 700px) {
-  .mesa .contacto { margin: var(--s-16) var(--s-8) var(--s-24); padding-inline: var(--s-24); }
-}
-@media (prefers-reduced-motion: reduce) { .util { will-change: auto; } }
+/* Contacto: sobre la hoja, que termina abajo */
+.mesa .contacto { background: none; color: var(--tinta); padding: var(--s-128) var(--canto) calc(36vw + var(--s-32)); }
+.mesa .contacto :focus-visible { outline-color: var(--tinta); }
+.mesa .links-contacto a { border-bottom-color: rgba(47,39,33,.18); }
+.mesa .contacto-intro, .mesa .links-contacto a span, .mesa form.mensaje label, .mesa form.mensaje .nota, .mesa .pie { color: var(--tinta-suave); }
+.mesa .links-contacto a:hover { color: var(--terracota-texto); }
+.mesa form.mensaje input, .mesa form.mensaje textarea { color: var(--tinta); border-bottom-color: rgba(47,39,33,.4); }
+.mesa form.mensaje input:hover, .mesa form.mensaje textarea:hover { border-bottom-color: rgba(47,39,33,.7); }
+.mesa form.mensaje .error { color: var(--terracota-texto); }
+@media (max-width: 700px) { .mesa .contacto { padding-bottom: calc(44vw + var(--s-24)); } }

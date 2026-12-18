@@ -41,13 +41,7 @@
   <main>
     <!-- 1 · HERO -->
     <section class="hero" id="inicio" aria-label="Presentación">
-      <div class="hero-fondo" aria-hidden="true">
-        <picture>
-          <source media="(orientation: portrait)" srcset="assets/img/mesa/luz-v.webp">
-          <img src="assets/img/mesa/luz-h.webp" alt="" fetchpriority="high" decoding="async">
-        </picture>
-        <span class="hero-luz"></span>
-      </div>
+      <div class="tramo tramo-01" aria-hidden="true"></div>
       <h1>
         <span class="linea"><span>Ignacia</span></span>
         <span class="linea"><span><em>Mordentti</em></span></span>
@@ -61,6 +55,7 @@
     <!-- 2 · PROYECTOS -->
     <section class="proyectos" id="proyectos" aria-labelledby="t-proyectos">
       <div class="tira-wrap">
+        <div class="tramo tramo-02" aria-hidden="true"></div>
         <div class="tira-cabecera">
           <h2 id="t-proyectos">Proyectos</h2>
         </div>
@@ -78,6 +73,7 @@
 
     <!-- 3 · SOBRE MÍ -->
     <section class="sobre" id="sobre" aria-labelledby="t-sobre">
+      <div class="tramo tramo-03" aria-hidden="true"></div>
       <figure class="lamina-foto" style="margin:0">
         <!-- Cuando haya foto: reemplazar el div.marco por
              <img src="assets/img/ignacia.webp" alt="Ignacia Mordentti en su taller" width="800" height="1000" loading="lazy"> -->
@@ -100,14 +96,15 @@
 
     <!-- 4 · CONTACTO -->
     <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+      <div class="tramo tramo-04" aria-hidden="true"></div>
       <h2 id="t-contacto">¿Hacemos algo <em>juntos</em>?</h2>
       <svg class="trazo" viewBox="0 0 520 30" aria-hidden="true">
         <path d="M3 18 C70 4 130 28 220 14 S380 4 517 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       </svg>
       <div class="contacto-grid">
         <div>
-          <p style="max-width:28rem;color:var(--arena)">Si tenés un proyecto en mente, una idea para desarrollar o querés colaborar, escribime.</p>
-          <ul class="links-contacto" style="margin-top:2rem">
+          <p class="contacto-intro">Si tenés un proyecto en mente, una idea para desarrollar o querés colaborar, escribime.</p>
+          <ul class="links-contacto">
             <li><a href="mailto:ignaciamordentti@gmail.com">ignaciamordentti@gmail.com <span>Mail ↗</span></a></li>
             <li><a href="https://www.instagram.com/ignaciaportfolio_/" target="_blank" rel="noopener">@ignaciaportfolio_ <span>Instagram ↗</span></a></li>
             <li><a href="https://www.linkedin.com/in/ignacia-mordentti" target="_blank" rel="noopener">Ignacia Mordentti <span>LinkedIn ↗</span></a></li>
