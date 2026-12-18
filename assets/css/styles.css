@@ -120,7 +120,7 @@ p { margin: 0; text-wrap: pretty; }
 .hero h1 .linea > span { display: inline-block; }
 .hero h1 em { font-style: italic; color: var(--madera); }
 .hero .trazo { width: min(72vw, 620px); height: auto; margin-top: var(--s-8); color: var(--terracota); overflow: visible; }
-.hero .rol { margin-top: var(--s-24); font-size: clamp(var(--t-16), 1.6vw, var(--t-20)); letter-spacing: .02em; color: var(--tinta-suave); }
+.hero .rol { margin-top: var(--s-16); font-size: clamp(var(--t-16), 1.6vw, var(--t-20)); letter-spacing: .02em; color: var(--tinta-suave); }
 
 /* ============ Proyectos: tira curva ============ */
 .proyectos { position: relative; }

@@ -8,7 +8,8 @@
   if (animar) {
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     tl.from('.hero h1 .linea > span', { yPercent: 110, duration: 1.4, stagger: 0.12 })
-      .from('.hero .rol', { opacity: 0, y: 14, duration: 1 }, '-=0.9')
+      .add(dibujar(document.querySelector('.hero .trazo path'), { duration: 1.4 }), '-=0.9')
+      .from('.hero .rol', { opacity: 0, y: 14, duration: 1 }, '-=1')
       .from('.topbar', { opacity: 0, duration: 1 }, '-=0.8');
     gsap.to('.hero h1', { yPercent: -18, opacity: 0.25, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
